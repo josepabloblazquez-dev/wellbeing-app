@@ -1,0 +1,2740 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Wellbeing App - Ben demo</title>
+  <style>
+/* =====================================================================
+   DSC (Directory of Social Change) — Colors & Type tokens
+   ---------------------------------------------------------------------
+   Source of truth for brand colors (extracted from the official
+   PowerPoint theme `DSC` colour scheme) and a Google-Font substitute
+   for Aptos Display.
+
+   Drop into any page with:
+     <link rel="stylesheet" href="colors_and_type.css">
+   ===================================================================== */
+
+/* ------- Web fonts ----------------------------------------------------
+   DSC brand face is Gotham (uploaded into fonts/). Fraunces (Google) is
+   kept as the serif companion for publication covers / pull-quotes. */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap');
+
+@font-face { font-family: "Gotham"; src: url("fonts/Gotham-Thin.otf") format("opentype");        font-weight: 100; font-style: normal; font-display: swap; }
+@font-face { font-family: "Gotham"; src: url("fonts/Gotham-ThinItalic.otf") format("opentype");  font-weight: 100; font-style: italic; font-display: swap; }
+@font-face { font-family: "Gotham"; src: url("fonts/Gotham-XLight.otf") format("opentype");      font-weight: 200; font-style: normal; font-display: swap; }
+@font-face { font-family: "Gotham"; src: url("fonts/Gotham-XLightItalic.otf") format("opentype");font-weight: 200; font-style: italic; font-display: swap; }
+@font-face { font-family: "Gotham"; src: url("fonts/Gotham-Light.otf") format("opentype");       font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Gotham"; src: url("fonts/GothamLightItalic.ttf") format("truetype");  font-weight: 300; font-style: italic; font-display: swap; }
+@font-face { font-family: "Gotham"; src: url("fonts/GothamBook.ttf") format("truetype");         font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Gotham"; src: url("fonts/GothamBookItalic.ttf") format("truetype");   font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Gotham"; src: url("fonts/GothamMedium.ttf") format("truetype");       font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Gotham"; src: url("fonts/GothamMediumItalic.ttf") format("truetype"); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: "Gotham Bold";  src: url("fonts/Gotham-Bold.otf") format("opentype");        font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Gotham Bold";  src: url("fonts/GothamBoldItalic.ttf") format("truetype");   font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Gotham";       src: url("fonts/Gotham-Bold.otf") format("opentype");        font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Gotham";       src: url("fonts/GothamBoldItalic.ttf") format("truetype");   font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Gotham Black"; src: url("fonts/Gotham-Black.otf") format("opentype");       font-weight: 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Gotham Black"; src: url("fonts/Gotham-UltraItalic.otf") format("opentype"); font-weight: 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Gotham";       src: url("fonts/Gotham-Black.otf") format("opentype");       font-weight: 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Gotham";       src: url("fonts/Gotham-UltraItalic.otf") format("opentype"); font-weight: 900; font-style: italic; font-display: swap; }
+
+:root {
+  /* ─── Brand palette (corrected per official template · 2026-05) ───── */
+  --dsc-purple:      #892183;   /* PRIMARY — "d" of logo                 */
+  --dsc-orange:      #EC6906;   /* "s" of logo                            */
+  --dsc-green:       #9CC32F;   /* "c" of logo                            */
+  --dsc-lavender:    #E4D4E8;   /* light purple tint — accent backgrounds */
+  --dsc-cyan:        #00ACED;   /* secondary cyan accent                  */
+  --dsc-yellow:      #FFC000;   /* legacy theme accent                    */
+  --dsc-blue:        #5B9BD5;   /* legacy theme accent                    */
+  --dsc-leaf:        #70AD47;   /* legacy theme accent                    */
+
+  /* Shades of the purple, derived for tints/shades & hover/press */
+  --dsc-purple-900:  #3F0F3D;
+  --dsc-purple-800:  #5C1759;
+  --dsc-purple-700:  #892183;   /* base                                  */
+  --dsc-purple-500:  #B25BAC;
+  --dsc-purple-300:  #D7A6D2;
+  --dsc-purple-100:  #F2E2F0;
+  --dsc-purple-50:   #FAF3F9;
+
+  --dsc-orange-700:  #B85206;
+  --dsc-orange-500:  #EC6906;
+  --dsc-orange-100:  #FBE0CC;
+
+  --dsc-green-700:   #6B8C1F;
+  --dsc-green-500:   #9CC32F;
+  --dsc-green-100:   #ECF4D2;
+
+  /* ─── Funds Online sub-brand (powered by DSC) ──────────────────────
+     The Funds Online product uses a navy + cyan palette on top of the
+     DSC parent brand. Use these tokens for any Funds Online-led surface
+     (the platform itself, FO marketing collateral, co-branded decks). */
+  --fo-navy-900:   #0A1230;   /* deepest — wordmark background           */
+  --fo-navy:       #0F1B3D;   /* primary — page chrome, hero panels      */
+  --fo-navy-800:   #19295B;   /* one step up — cards on navy             */
+  --fo-navy-50:    #EAEEF7;   /* navy tint — page background             */
+  --fo-cyan:       #00B5E5;   /* accent — links, dividers, KPIs          */
+  --fo-cyan-700:   #008BB0;
+  --fo-cyan-300:   #7FDAF2;
+  --fo-cyan-100:   #CCEFFA;
+
+  /* ─── Neutrals (Office theme dk/lt + working greys) ──────────────── */
+  --dsc-ink:         #1A1B1F;   /* near-black body text                  */
+  --dsc-slate:       #44546A;   /* theme dk2 — secondary text            */
+  --dsc-grey-700:    #4D5460;
+  --dsc-grey-500:    #8A8E97;
+  --dsc-grey-300:    #C7CAD1;
+  --dsc-grey-200:    #E0E2E6;
+  --dsc-grey-100:    #EFF0F2;
+  --dsc-grey-50:     #F7F7F8;   /* page background                       */
+  --dsc-paper:       #FFFFFF;
+  --dsc-bone:        #FBF8F3;   /* warm off-white (publication covers)   */
+
+  /* ─── Semantic surfaces & text ──────────────────────────────────── */
+  --bg:              var(--dsc-paper);
+  --bg-muted:        var(--dsc-grey-50);
+  --bg-inverse:      var(--dsc-purple-900);
+
+  --surface:         var(--dsc-paper);
+  --surface-raised:  var(--dsc-paper);
+  --surface-sunken:  var(--dsc-grey-50);
+
+  --border:          var(--dsc-grey-200);
+  --border-strong:   var(--dsc-grey-300);
+  --divider:         var(--dsc-grey-100);
+
+  --fg:              var(--dsc-ink);
+  --fg-strong:       #000;
+  --fg-muted:        var(--dsc-slate);
+  --fg-subtle:       var(--dsc-grey-500);
+  --fg-inverse:      #FFFFFF;
+
+  --link:            var(--dsc-purple);
+  --link-hover:      var(--dsc-purple-800);
+  --link-visited:    #6A1B69;
+
+  /* ─── Semantic feedback (not part of the brand palette — use sparingly) */
+  --success:         #2E7D32;
+  --warning:         #B26A00;
+  --danger:          #C0392B;
+  --info:            var(--dsc-blue);
+
+  /* ─── Typography ────────────────────────────────────────────────── */
+  /* Gotham is the DSC brand face (uploaded into /fonts).
+     System sans is the print/PPT fallback when Gotham isn't licensed.
+     For PPTX export we expose each weight as its own family name —
+     PowerPoint distributes Gotham as separate families per weight, so
+     "Gotham Black" + "Gotham Bold" map to real font files instead of
+     PPT's synthetic bold rendering. */
+  --font-sans:          "Gotham", "Aptos Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-display:       "Gotham", "Aptos Display", "Segoe UI", system-ui, sans-serif;
+  --font-display-bold:  "Gotham Bold", "Gotham", "Aptos Display", "Segoe UI", system-ui, sans-serif;
+  --font-display-black: "Gotham Black", "Gotham Bold", "Gotham", "Aptos Display", "Segoe UI", system-ui, sans-serif;
+  --font-serif:         "Fraunces", Georgia, "Times New Roman", serif;   /* publication covers / pull-quotes */
+  --font-mono:          ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Type scale — based on 16px body, modular ratio ≈ 1.20 (minor third) */
+  --text-3xs:  10px;
+  --text-2xs:  11px;
+  --text-xs:   12px;
+  --text-sm:   14px;
+  --text-base: 16px;
+  --text-md:   18px;
+  --text-lg:   20px;
+  --text-xl:   24px;
+  --text-2xl:  30px;
+  --text-3xl:  36px;
+  --text-4xl:  44px;
+  --text-5xl:  56px;
+  --text-6xl:  72px;
+  --text-7xl:  96px;
+
+  --leading-tight:   1.15;
+  --leading-snug:    1.3;
+  --leading-normal:  1.5;
+  --leading-loose:   1.7;
+
+  --tracking-tight:  -0.01em;
+  --tracking-normal: 0;
+  --tracking-wide:   0.04em;
+  --tracking-caps:   0.08em;
+
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+  --weight-black:    900;
+
+  /* ─── Spacing (4px base) ────────────────────────────────────────── */
+  --space-0:  0;
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* ─── Radii (DSC uses small, modest rounding — not pill-y) ──────── */
+  --radius-none: 0;
+  --radius-xs:   2px;
+  --radius-sm:   4px;
+  --radius-md:   6px;
+  --radius-lg:   10px;
+  --radius-xl:   16px;
+  --radius-pill: 999px;
+
+  /* ─── Elevation (subtle; charity-sector trust signals beat flashiness) */
+  --shadow-xs: 0 1px 2px rgba(26,27,31,0.06);
+  --shadow-sm: 0 1px 3px rgba(26,27,31,0.08), 0 1px 2px rgba(26,27,31,0.04);
+  --shadow-md: 0 4px 12px rgba(26,27,31,0.08), 0 2px 4px rgba(26,27,31,0.04);
+  --shadow-lg: 0 10px 30px rgba(26,27,31,0.10), 0 4px 8px rgba(26,27,31,0.05);
+  --shadow-xl: 0 24px 50px rgba(26,27,31,0.14);
+  --shadow-purple: 0 8px 24px rgba(137,33,131,0.22);
+
+  /* ─── Motion ───────────────────────────────────────────────────── */
+  --ease-standard: cubic-bezier(.4,0,.2,1);
+  --ease-emph:     cubic-bezier(.2,.7,.1,1);
+  --dur-fast:      120ms;
+  --dur-base:      200ms;
+  --dur-slow:      320ms;
+
+  /* ─── Layout ───────────────────────────────────────────────────── */
+  --container-narrow: 720px;
+  --container-base:   1080px;
+  --container-wide:   1280px;
+  --container-full:   1440px;
+}
+
+/* =====================================================================
+   Semantic element styles — drop-in basics so the brand sings without
+   per-page work. Inherit `body { font: var(...) }` style.
+   ===================================================================== */
+
+html, body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--fg);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--fg-strong);
+  margin: 0 0 var(--space-4);
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--text-5xl); font-weight: var(--weight-black); }
+h2 { font-size: var(--text-3xl); }
+h3 { font-size: var(--text-2xl); }
+h4 { font-size: var(--text-xl); }
+h5 { font-size: var(--text-lg); }
+h6 { font-size: var(--text-md); text-transform: uppercase; letter-spacing: var(--tracking-caps); color: var(--dsc-purple); }
+
+p {
+  margin: 0 0 var(--space-4);
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+a:hover  { color: var(--link-hover); text-decoration-thickness: 2px; }
+a:visited { color: var(--link-visited); }
+
+code, kbd, samp {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  background: var(--dsc-grey-100);
+  padding: 1px 5px;
+  border-radius: var(--radius-xs);
+}
+
+hr { border: 0; border-top: 1px solid var(--divider); margin: var(--space-8) 0; }
+
+::selection { background: var(--dsc-purple-100); color: var(--dsc-purple-900); }
+
+/* Helpful utility for the eyebrow label that DSC uses above headlines */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-caps);
+  color: var(--dsc-purple);
+}
+
+
+/* =====================================================================
+   The Wellbeing App — application styles
+   Governance-App colourway (deep indigo + soft sky + warm orange + slate)
+   layered over DSC's Gotham type, spacing scale, radii and motion tokens.
+   ===================================================================== */
+:root {
+  /* ── Product palette (sister to The Governance App) ───────────────── */
+  --navy-900: #181747;   /* deepest — headings on light, dark panels      */
+  --navy-800: #211F54;   /* primary button hover / pressed                */
+  --navy:     #2C2A6E;   /* PRIMARY — CTAs, headings, links               */
+  --navy-600: #403D88;   /* lighter indigo — secondary accents            */
+  --navy-300: #A7A5D6;   /* muted indigo                                  */
+  --navy-100: #E4E3F2;   /* indigo tint surfaces                          */
+  --navy-50:  #F1F1F9;   /* faint indigo wash                             */
+
+  --sky:       #DCEBF7;  /* hero / banner background                      */
+  --sky-soft:  #EDF5FB;  /* alternating section background                */
+  --sky-line:  #CADDEE;  /* sky-on-sky borders                            */
+
+  --orange:    #F6A623;  /* warm accent band, highlights                  */
+  --orange-700:#DA8E0C;  /* orange hover                                  */
+  --orange-100:#FCEBC8;  /* soft orange tint                              */
+
+  --slate:     #2F4858;  /* footer / deep utility chrome                  */
+  --slate-700: #3C586B;
+
+  /* Wellbeing score bands (higher = better) */
+  --band-good:  #1FA98A;  --band-good-100:  #DBF1EB;
+  --band-ok:    #6FA8DC;  --band-ok-100:    #E3EEF9;
+  --band-watch: #E8A33D;  --band-watch-100: #FBEBD2;
+  --band-low:   #E2685F;  --band-low-100:   #F8DEDC;
+  --periwinkle: #8E8BD6;
+
+  /* Re-point semantic aliases at the product palette */
+  --fg-strong:  var(--navy-900);
+  --link:       var(--navy);
+  --link-hover: var(--navy-800);
+  --bg-muted:   var(--sky-soft);
+
+  --page-pad: clamp(16px, 4vw, 48px);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--dsc-grey-50); color: var(--fg); }
+body { font-family: var(--font-sans); }
+a { color: var(--link); text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+h1, h2, h3, h4, h5, h6 { color: var(--navy-900); }
+::selection { background: var(--navy-100); color: var(--navy-900); }
+:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(44,42,110,.30); border-radius: var(--radius-sm); }
+
+/* ── App layout frame ─────────────────────────────────────────────── */
+.app { min-height: 100vh; display: flex; flex-direction: column; }
+
+/* Development switcher, intentionally hidden in the presentation build. */
+.devbar {
+  display: none;
+  position: sticky; top: 0; z-index: 60;
+  align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 7px 16px; background: var(--navy-900); color: #fff;
+  font-size: 12px; letter-spacing: .01em;
+}
+.devbar.enabled {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 7px 16px; background: var(--navy-900); color: #fff;
+  font-size: 12px; letter-spacing: .01em;
+}
+.devbar .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); }
+.devbar .lbl { font-weight: 700; text-transform: uppercase; letter-spacing: .1em; font-size: 10.5px; opacity: .85; }
+.devbar .seg { display: inline-flex; background: rgba(255,255,255,.10); border-radius: var(--radius-pill); padding: 3px; }
+.devbar .seg button {
+  border: none; background: transparent; color: rgba(255,255,255,.78);
+  padding: 5px 13px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 600; white-space: nowrap;
+}
+.devbar .seg button.on { background: #fff; color: var(--navy-900); }
+.devbar .spacer { flex: 1; }
+.devbar .hint { opacity: .65; font-size: 11px; }
+
+/* ── Top navigation (public + app) ────────────────────────────────── */
+.topnav { background: #fff; border-bottom: 1px solid var(--border); }
+.topnav-inner {
+  max-width: var(--container-wide); margin: 0 auto; padding: 14px var(--page-pad);
+  display: flex; align-items: center; gap: var(--space-8);
+}
+.nav-menu { display: flex; gap: 26px; }
+.nav-menu a {
+  color: var(--navy-900); font-size: 15px; font-weight: 600;
+  padding: 6px 0; border-bottom: 2px solid transparent;
+}
+.nav-menu a:hover { color: var(--navy); }
+.nav-menu a.active { color: var(--navy); border-bottom-color: var(--orange); }
+.nav-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+
+/* ── Brand wordmark ───────────────────────────────────────────────── */
+.brand { display: inline-flex; align-items: center; gap: 11px; }
+.brand .mark { flex: 0 0 auto; }
+.brand .wm { display: flex; flex-direction: column; line-height: .98; }
+.brand .wm .t1 { font-family: var(--font-display-black); font-weight: 900; font-size: 16px; color: var(--navy-900); letter-spacing: -.01em; }
+.brand .wm .t2 { font-family: var(--font-display-black); font-weight: 900; font-size: 16px; color: var(--navy); letter-spacing: -.01em; }
+.brand.lg .wm .t1, .brand.lg .wm .t2 { font-size: 21px; }
+.brand.inv .wm .t1 { color: #fff; }
+.brand.inv .wm .t2 { color: var(--sky); }
+
+/* ── Buttons ──────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-family: var(--font-sans); font-weight: 700; font-size: 15px;
+  padding: 11px 20px; border-radius: var(--radius-pill); border: 1.5px solid transparent;
+  transition: background var(--dur-fast) var(--ease-standard), color var(--dur-fast), border-color var(--dur-fast);
+  white-space: nowrap; line-height: 1.1;
+}
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn.primary { background: var(--navy); color: #fff; }
+.btn.primary:hover:not(:disabled) { background: var(--navy-800); }
+.btn.ghost { background: #fff; color: var(--navy); border-color: var(--navy); }
+.btn.ghost:hover { background: var(--navy-50); }
+.btn.subtle { background: var(--navy-50); color: var(--navy); }
+.btn.subtle:hover { background: var(--navy-100); }
+.btn.orange { background: var(--orange); color: var(--navy-900); }
+.btn.orange:hover { background: var(--orange-700); }
+.btn.quiet { background: transparent; color: var(--navy); padding: 11px 8px; }
+.btn.quiet:hover { color: var(--navy-800); text-decoration: underline; text-underline-offset: 3px; }
+.btn.danger { background: #fff; color: var(--danger); border-color: var(--danger); }
+.btn.danger:hover { background: #fdf1f0; }
+.btn.sm { font-size: 13.5px; padding: 8px 14px; }
+.btn.lg { font-size: 16px; padding: 14px 26px; }
+.btn.block { width: 100%; }
+.btn .ic { margin: 0 -2px; }
+
+/* ── Generic page scaffold ────────────────────────────────────────── */
+.page { flex: 1; }
+.wrap { max-width: var(--container-wide); margin: 0 auto; padding: 0 var(--page-pad); }
+.wrap.narrow { max-width: var(--container-narrow); }
+.wrap.base { max-width: var(--container-base); }
+.section { padding: clamp(40px, 6vw, 72px) 0; }
+.section.sky { background: var(--sky-soft); }
+.eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--navy); margin-bottom: 10px; }
+.lead { font-size: 19px; line-height: 1.55; color: var(--fg-muted); }
+
+/* ── App content area (signed-in shell) ───────────────────────────── */
+.appmain { flex: 1; background: var(--dsc-grey-50); }
+.appwrap { max-width: var(--container-wide); margin: 0 auto; padding: clamp(20px,3vw,32px) var(--page-pad) 64px; }
+.pagehead { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; }
+.pagehead .ttl { font-size: var(--text-3xl); margin: 0; }
+.pagehead .sub { color: var(--fg-muted); font-size: 15px; margin: 6px 0 0; }
+.crumbs { font-size: 13px; color: var(--fg-muted); margin-bottom: 14px; display: flex; align-items: center; gap: 7px; }
+.crumbs a:hover { text-decoration: underline; }
+.crumbs .sep { color: var(--dsc-grey-300); }
+
+/* ── Cards ────────────────────────────────────────────────────────── */
+.card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-xs); }
+.card.pad { padding: var(--space-6); }
+.card.hover { transition: box-shadow var(--dur-base) var(--ease-standard), transform var(--dur-base); cursor: pointer; }
+.card.hover:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+.card-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 22px; border-bottom: 1px solid var(--divider); }
+.card-h h3 { margin: 0; font-size: var(--text-lg); }
+.card-b { padding: 22px; }
+
+/* ── Stat / metric tiles ──────────────────────────────────────────── */
+.stat { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px 20px; box-shadow: var(--shadow-xs); }
+.stat .k { font-size: 12.5px; font-weight: 600; color: var(--fg-muted); text-transform: uppercase; letter-spacing: .05em; display: flex; align-items: center; gap: 7px; }
+.stat .v { font-family: var(--font-display-black); font-weight: 900; font-size: 38px; line-height: 1; color: var(--navy-900); margin-top: 8px; letter-spacing: -.01em; }
+.stat .v small { font-size: 17px; font-weight: 700; color: var(--fg-subtle); }
+.stat .meta { font-size: 13px; color: var(--fg-muted); margin-top: 7px; }
+.grid { display: grid; gap: 16px; }
+@media (max-width: 920px){ .grid[style*="repeat(4"] { grid-template-columns: repeat(2, 1fr) !important; } }
+@media (max-width: 560px){ .grid[style*="repeat(4"] { grid-template-columns: 1fr !important; } }
+
+/* ── Badges & pills ───────────────────────────────────────────────── */
+.badge {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700;
+  padding: 4px 11px; border-radius: var(--radius-pill); letter-spacing: .02em; line-height: 1.2;
+  border: 1px solid transparent;
+}
+.badge .bdot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.badge.draft   { background: var(--dsc-grey-100); color: var(--dsc-grey-700); }
+.badge.open    { background: var(--band-good-100); color: #16715c; }
+.badge.closed  { background: var(--navy-100); color: var(--navy); }
+.badge.expired { background: var(--dsc-grey-100); color: var(--dsc-grey-500); }
+.badge.invited { background: var(--sky); color: #2f6093; }
+.badge.active  { background: var(--band-good-100); color: #16715c; }
+.badge.pending { background: var(--orange-100); color: var(--orange-700); }
+.badge.done    { background: var(--band-good-100); color: #16715c; }
+.badge.notstarted { background: var(--dsc-grey-100); color: var(--dsc-grey-700); }
+.badge.admin   { background: var(--navy-100); color: var(--navy); }
+.badge.user    { background: var(--dsc-grey-100); color: var(--dsc-grey-700); }
+
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 6px 13px; border-radius: var(--radius-pill); background: #fff; border: 1px solid var(--border-strong); color: var(--fg-muted); }
+.pill.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+/* ── Tables ───────────────────────────────────────────────────────── */
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-lg); background: #fff; }
+table.tbl { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+table.tbl th { text-align: left; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--fg-muted); padding: 13px 18px; border-bottom: 1px solid var(--border); background: var(--dsc-grey-50); white-space: nowrap; }
+table.tbl td { padding: 14px 18px; border-bottom: 1px solid var(--divider); color: var(--fg); vertical-align: middle; }
+table.tbl tr:last-child td { border-bottom: none; }
+table.tbl tbody tr:hover { background: var(--navy-50); }
+table.tbl td .who { font-weight: 600; color: var(--navy-900); }
+table.tbl td .sub { font-size: 12.5px; color: var(--fg-subtle); }
+.rowactions { display: flex; gap: 6px; justify-content: flex-end; }
+
+/* ── Forms ────────────────────────────────────────────────────────── */
+.field { margin-bottom: 18px; }
+.field > label, .f-label { display: block; font-size: 14px; font-weight: 600; color: var(--navy-900); margin-bottom: 7px; }
+.field .opt { font-weight: 500; color: var(--fg-subtle); font-size: 12.5px; }
+.input, .select, .textarea {
+  width: 100%; font: 400 15px var(--font-sans); color: var(--fg);
+  padding: 12px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: #fff;
+  transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+.textarea { min-height: 100px; resize: vertical; }
+.input:focus, .select:focus, .textarea:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(44,42,110,.16); }
+.input.err { border-color: var(--danger); }
+.help { font-size: 12.5px; color: var(--fg-muted); margin-top: 6px; }
+.help.err { color: var(--danger); }
+.checkrow { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--fg); line-height: 1.5; }
+.checkrow input { width: 17px; height: 17px; margin-top: 2px; accent-color: var(--navy); flex: 0 0 auto; }
+.formgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+@media (max-width: 640px){ .formgrid { grid-template-columns: 1fr; } }
+.field.full { grid-column: 1 / -1; }
+
+/* ── Notices (privacy / info / success) ───────────────────────────── */
+.notice { display: flex; gap: 13px; padding: 16px 18px; border-radius: var(--radius-lg); border: 1px solid; font-size: 14.5px; line-height: 1.55; }
+.notice .ic { flex: 0 0 auto; margin-top: 1px; }
+.notice strong { display: block; margin-bottom: 2px; color: inherit; font-size: 15px; }
+.notice.privacy { background: var(--navy-50); border-color: var(--navy-100); color: var(--navy-900); }
+.notice.privacy .ic { color: var(--navy); }
+.notice.info { background: var(--sky-soft); border-color: var(--sky-line); color: #234e6f; }
+.notice.info .ic { color: #2f6093; }
+.notice.success { background: var(--band-good-100); border-color: #b7e3d6; color: #14624f; }
+.notice.success .ic { color: var(--band-good); }
+.notice.warn { background: var(--orange-100); border-color: #f3d59a; color: #8a5a06; }
+.notice.warn .ic { color: var(--orange-700); }
+
+/* ── Progress ─────────────────────────────────────────────────────── */
+.bar { height: 9px; border-radius: var(--radius-pill); background: var(--navy-100); overflow: hidden; }
+.bar > span { display: block; height: 100%; border-radius: var(--radius-pill); background: var(--navy); transition: width var(--dur-slow) var(--ease-emph); }
+.bar.thin { height: 6px; }
+.bar.good > span { background: var(--band-good); }
+.bar.watch > span { background: var(--band-watch); }
+.bar.low > span { background: var(--band-low); }
+.bar.ok > span { background: var(--band-ok); }
+
+/* score bar with track for results */
+.scorebar { display: flex; align-items: center; gap: 12px; }
+.scorebar .track { flex: 1; height: 10px; border-radius: var(--radius-pill); background: var(--dsc-grey-100); overflow: hidden; }
+.scorebar .track > span { display: block; height: 100%; border-radius: var(--radius-pill); }
+.scorebar .num { font-family: var(--font-display-bold); font-weight: 700; font-size: 15px; color: var(--navy-900); min-width: 34px; text-align: right; }
+
+/* ── Footer ───────────────────────────────────────────────────────── */
+.foot { background: var(--slate); color: rgba(255,255,255,.82); padding: 52px 0 28px; margin-top: auto; }
+.foot-inner { max-width: var(--container-wide); margin: 0 auto; padding: 0 var(--page-pad); }
+.foot .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 32px; }
+.foot h5 { color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; margin: 0 0 14px; }
+.foot ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 9px; }
+.foot a { color: rgba(255,255,255,.82); font-size: 14px; }
+.foot a:hover { color: #fff; text-decoration: underline; }
+.foot .funders { display: flex; flex-direction: column; gap: 14px; }
+.foot .funders .row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.foot .funders img { height: 34px; filter: brightness(0) invert(1); opacity: .92; }
+.foot .meta { margin-top: 38px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.16); font-size: 12.5px; opacity: .7; display: flex; gap: 20px; flex-wrap: wrap; }
+@media (max-width: 860px){ .foot .cols { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px){ .foot .cols { grid-template-columns: 1fr; } }
+
+/* ── Tabs ─────────────────────────────────────────────────────────── */
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 24px; overflow-x: auto; }
+.tabs button { border: none; background: transparent; padding: 12px 16px; font-size: 14.5px; font-weight: 600; color: var(--fg-muted); border-bottom: 2.5px solid transparent; white-space: nowrap; }
+.tabs button:hover { color: var(--navy); }
+.tabs button.on { color: var(--navy); border-bottom-color: var(--navy); }
+
+/* ── Misc helpers ─────────────────────────────────────────────────── */
+.muted { color: var(--fg-muted); }
+.subtle { color: var(--fg-subtle); }
+.row { display: flex; align-items: center; gap: 12px; }
+.row.wrap { flex-wrap: wrap; }
+.between { justify-content: space-between; }
+.spread { display: flex; gap: 12px; flex-wrap: wrap; }
+.stack { display: flex; flex-direction: column; }
+.divline { height: 1px; background: var(--divider); border: 0; margin: 0; }
+.tag-set { display: flex; flex-wrap: wrap; gap: 8px; }
+.kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+@media (max-width: 880px){ .kpi-strip { grid-template-columns: repeat(2,1fr); } }
+@media (max-width: 820px){ .splitcols { grid-template-columns: 1fr !important; } .splitcols .art-col { order: -1; } }
+@media (max-width: 720px){ .emptygrid { grid-template-columns: 1fr !important; text-align: center; } .emptygrid .spread { justify-content: center; } }
+.avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--navy-100); color: var(--navy); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex: 0 0 auto; }
+.avatar.sky { background: var(--sky); color: #2f6093; }
+.avatar.orange { background: var(--orange-100); color: var(--orange-700); }
+
+.lucide { width: 1em; height: 1em; stroke: currentColor; stroke-width: 1.75; fill: none; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+
+/* ── Shared artwork ───────────────────────────────────────────────── */
+.people-art {
+  width: 100%;
+  display: block;
+  background: var(--sky-soft);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+}
+.people-art img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ── Trend deltas ─────────────────────────────────────────────────── */
+.delta { font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+.delta.up { color: #16715c; }
+.delta.down { color: var(--band-low); }
+.delta.flat { color: var(--fg-subtle); }
+
+/* ── Toasts ───────────────────────────────────────────────────────── */
+.toaster { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 200; display: flex; flex-direction: column; gap: 10px; align-items: center; pointer-events: none; }
+.toast { display: flex; align-items: center; gap: 10px; background: var(--navy-900); color: #fff; padding: 12px 18px; border-radius: var(--radius-pill); box-shadow: var(--shadow-lg); font-size: 14.5px; font-weight: 600; animation: toastin .26s var(--ease-emph); }
+.toast.success { background: #16715c; }
+.toast.error { background: var(--danger); }
+.toast.info { background: var(--navy); }
+.toast .lucide { color: #fff; }
+@keyframes toastin { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── Modal ────────────────────────────────────────────────────────── */
+.modal-scrim { position: fixed; inset: 0; z-index: 180; background: rgba(24,23,71,.42); display: flex; align-items: center; justify-content: center; padding: 20px; animation: fade .18s ease; }
+.modal { background: #fff; border-radius: var(--radius-xl); box-shadow: var(--shadow-xl); width: 100%; max-width: 460px; overflow: hidden; animation: pop .2s var(--ease-emph); }
+.modal-h { display: flex; align-items: center; gap: 12px; padding: 18px 20px; border-bottom: 1px solid var(--divider); }
+.modal-h h3 { margin: 0; font-size: 18px; flex: 1; }
+.modal-ic { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: var(--navy-100); color: var(--navy); flex: 0 0 auto; }
+.modal-ic.warn { background: var(--orange-100); color: var(--orange-700); }
+.modal-ic.danger { background: var(--band-low-100); color: var(--danger); }
+.modal-b { padding: 20px; font-size: 14.5px; line-height: 1.55; color: var(--fg-muted); }
+.modal-b strong { color: var(--navy-900); }
+.modal-f { padding: 16px 20px; border-top: 1px solid var(--divider); display: flex; gap: 10px; justify-content: flex-end; background: var(--dsc-grey-50); }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop { from { opacity: 0; transform: scale(.97) translateY(6px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+/* ── Mobile nav ───────────────────────────────────────────────────── */
+.navtoggle { display: none; background: transparent; border: none; color: var(--navy-900); padding: 6px; }
+.mobnav { display: none; }
+@media (max-width: 860px){
+  .nav-menu.main { display: none; }
+  .navtoggle { display: inline-flex; }
+  .nav-right .hide-sm { display: none; }
+  .mobnav.open { display: block; background: #fff; border-bottom: 1px solid var(--border); }
+  .mobnav .mwrap { padding: 8px var(--page-pad) 16px; display: flex; flex-direction: column; gap: 2px; }
+  .mobnav a { padding: 12px 8px; font-weight: 600; color: var(--navy-900); border-bottom: 1px solid var(--divider); }
+  .mobnav a.active { color: var(--navy); }
+  .topnav-inner { gap: 12px; }
+}
+.onbgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 720px){ .onbgrid { grid-template-columns: 1fr; } }
+
+  </style>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin></script>
+</head>
+<body>
+  <div id="root"></div>
+<script type="text/babel" data-source="app/ui.jsx">
+/* ============================================================
+   The Wellbeing App — shared UI primitives + Lucide icon set
+   ============================================================ */
+const { useState, useEffect, useRef, useMemo } = React;
+
+/* ---- Lucide-style line icons (1.75 stroke, rounded) --------- */
+const ICONS = {
+  menu: 'M4 6h16M4 12h16M4 18h16',
+  arrow: 'M5 12h14M13 6l6 6-6 6',
+  check: 'M20 6L9 17l-5-5',
+  checkCircle: 'M22 11.08V12a10 10 0 1 1-5.93-9.14|M22 4L12 14.01l-3-3',
+  lock: 'M5 11h14v10H5z|M8 11V7a4 4 0 0 1 8 0v4',
+  shield: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',
+  shieldCheck: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z|M9 12l2 2 4-4',
+  eyeOff: 'M9.88 9.88a3 3 0 1 0 4.24 4.24|M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68|M6.61 6.61A13.5 13.5 0 0 0 2 12s3 7 10 7a9.7 9.7 0 0 0 5.39-1.61|M2 2l20 20',
+  users: 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2|M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8|M23 21v-2a4 4 0 0 0-3-3.87|M16 3.13a4 4 0 0 1 0 7.75',
+  user: 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2|M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8',
+  userPlus: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2|M11 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8|M19 8v6M22 11h-6',
+  clipboard: 'M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2|M9 2h6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z|M8 12h8M8 16h5',
+  bars: 'M12 20V10M18 20V4M6 20v-4',
+  pie: 'M21.21 15.89A10 10 0 1 1 8 2.83|M22 12A10 10 0 0 0 12 2v10z',
+  file: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z|M14 2v6h6|M16 13H8M16 17H8M10 9H8',
+  download: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4|M7 10l5 5 5-5|M12 15V3',
+  plus: 'M12 5v14M5 12h14',
+  minus: 'M5 12h14',
+  chevL: 'M15 18l-6-6 6-6',
+  chevR: 'M9 18l6-6-6-6',
+  chevD: 'M6 9l6 6 6-6',
+  calendar: 'M8 2v4M16 2v4M3 10h18|M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',
+  mail: 'M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z|M22 6l-10 7L2 6',
+  search: 'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z|M21 21l-4.35-4.35',
+  settings: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z|M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z',
+  building: 'M3 21h18|M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16|M9 7h2M9 11h2M9 15h2M13 7h2M13 11h2M13 15h2',
+  logout: 'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4|M16 17l5-5-5-5|M21 12H9',
+  activity: 'M22 12h-4l-3 9L9 3l-3 9H2',
+  heart: 'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z',
+  alert: 'M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z|M12 9v4M12 17h.01',
+  info: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z|M12 16v-4M12 8h.01',
+  help: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z|M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3|M12 17h.01',
+  sliders: 'M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6',
+  clock: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z|M12 6v6l4 2',
+  x: 'M18 6L6 18M6 6l12 12',
+  edit: 'M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7|M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4z',
+  trash: 'M3 6h18|M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2|M10 11v6M14 11v6',
+  filter: 'M22 3H2l8 9.46V19l4 2v-8.54L22 3z',
+  send: 'M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z',
+  layers: 'M12 2L2 7l10 5 10-5-10-5z|M2 17l10 5 10-5|M2 12l10 5 10-5',
+  database: 'M12 8c4.97 0 9-1.34 9-3s-4.03-3-9-3-9 1.34-9 3 4.03 3 9 3z|M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5|M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3',
+  list: 'M8 6h13M8 12h13M8 18h13|M3 6h.01M3 12h.01M3 18h.01',
+  grid: 'M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z',
+  save: 'M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z|M17 21v-8H7v8|M7 3v5h8',
+  trending: 'M23 6l-9.5 9.5-5-5L1 18|M17 6h6v6',
+  trendingDown: 'M23 18l-9.5-9.5-5 5L1 6|M17 18h6v-6',
+  arrowsH: 'M8 3L4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4',
+  refresh: 'M23 4v6h-6|M1 20v-6h6|M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15',
+  dots: 'M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM19 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM5 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z',
+  msg: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
+  play: 'M5 3l14 9-14 9V3z',
+  bookOpen: 'M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z|M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z',
+  award: 'M12 15a7 7 0 1 0 0-14 7 7 0 0 0 0 14z|M8.21 13.89L7 23l5-3 5 3-1.21-9.12',
+};
+
+function Icon({ name, size = 18, style, className = '', strokeWidth }) {
+  const d = ICONS[name];
+  if (!d) return null;
+  const segs = d.split('|');
+  return (
+    <svg className={'lucide ' + className} viewBox="0 0 24 24" width={size} height={size}
+      style={{ width: size, height: size, ...(style||{}) }} aria-hidden="true"
+      strokeWidth={strokeWidth || undefined}>
+      {segs.map((s, i) => <path key={i} d={s} />)}
+    </svg>
+  );
+}
+
+/* ---- Brand wordmark ---------------------------------------- */
+function Brand({ size = 'md', inverse = false, onClick }) {
+  return (
+    <span className={'brand' + (size==='lg'?' lg':'') + (inverse?' inv':'')} onClick={onClick} style={{ cursor: onClick?'pointer':'default' }}>
+      <span className="wm"><span className="t1">The Wellbeing</span><span className="t2">App</span></span>
+    </span>
+  );
+}
+
+/* ---- Button ------------------------------------------------- */
+function Button({ variant = 'primary', size, icon, iconRight, block, children, onClick, disabled, type, title }) {
+  return (
+    <button type={type||'button'} title={title} disabled={disabled} onClick={onClick}
+      className={['btn', variant, size||'', block?'block':''].join(' ').trim()}>
+      {icon && <Icon name={icon} size={size==='sm'?15:17} className="ic" />}
+      {children}
+      {iconRight && <Icon name={iconRight} size={size==='sm'?15:17} className="ic" />}
+    </button>
+  );
+}
+
+/* ---- Badge -------------------------------------------------- */
+function Badge({ kind, dot, children }) {
+  return <span className={'badge ' + (kind||'')}>{dot && <span className="bdot" />}{children}</span>;
+}
+
+/* ---- Field -------------------------------------------------- */
+function Field({ label, optional, help, error, children, className }) {
+  return (
+    <div className={'field' + (className?(' '+className):'')}>
+      {label && <label>{label}{optional && <span className="opt"> · optional</span>}</label>}
+      {children}
+      {error ? <div className="help err">{error}</div> : help ? <div className="help">{help}</div> : null}
+    </div>
+  );
+}
+
+/* ---- Notice ------------------------------------------------- */
+function Notice({ kind = 'info', icon, title, children }) {
+  const def = { privacy: 'shieldCheck', info: 'info', success: 'checkCircle', warn: 'alert' }[kind];
+  return (
+    <div className={'notice ' + kind}>
+      <Icon name={icon || def} size={20} className="ic" />
+      <div>{title && <strong>{title}</strong>}{children}</div>
+    </div>
+  );
+}
+
+/* ---- Stat tile ---------------------------------------------- */
+function Stat({ icon, label, value, unit, meta }) {
+  return (
+    <div className="stat">
+      <div className="k">{icon && <Icon name={icon} size={15} />}{label}</div>
+      <div className="v">{value}{unit && <small> {unit}</small>}</div>
+      {meta && <div className="meta">{meta}</div>}
+    </div>
+  );
+}
+
+/* ---- Score bar (results) ------------------------------------ */
+function bandOf(score) {
+  if (score >= 7.5) return 'good';
+  if (score >= 6) return 'ok';
+  if (score >= 4.5) return 'watch';
+  return 'low';
+}
+const BAND_COLOR = { good: 'var(--band-good)', ok: 'var(--band-ok)', watch: 'var(--band-watch)', low: 'var(--band-low)' };
+const BAND_LABEL = { good: 'Strong', ok: 'Steady', watch: 'Needs attention', low: 'Priority' };
+function ScoreBar({ score, max = 10 }) {
+  const b = bandOf(score);
+  return (
+    <div className="scorebar">
+      <div className="track"><span style={{ width: (score/max*100)+'%', background: BAND_COLOR[b] }} /></div>
+      <span className="num">{score.toFixed(1)}</span>
+    </div>
+  );
+}
+
+/* ---- Progress bar ------------------------------------------- */
+function Progress({ value, total, kind, thin }) {
+  const pct = total ? Math.round(value/total*100) : value;
+  return <div className={'bar ' + (kind||'') + (thin?' thin':'')}><span style={{ width: pct + '%' }} /></div>;
+}
+
+/* ---- Avatar from name --------------------------------------- */
+function Avatar({ name, tone }) {
+  const initials = name.split(' ').map(s=>s[0]).slice(0,2).join('').toUpperCase();
+  return <span className={'avatar ' + (tone||'')}>{initials}</span>;
+}
+
+/* ---- Trend delta (vs previous review) ----------------------- */
+function Delta({ value, suffix = '', invert = false }) {
+  if (value == null || value === 0) return <span className="delta flat" title="No change">±0{suffix}</span>;
+  const up = value > 0;
+  const good = invert ? !up : up;
+  return <span className={'delta ' + (good ? 'up' : 'down')} title="Change vs previous review">{up ? '▲' : '▼'} {Math.abs(value).toFixed(1)}{suffix}</span>;
+}
+
+/* ---- Toasts ------------------------------------------------- */
+let __toastId = 0;
+function toast(msg, kind = 'success') {
+  window.dispatchEvent(new CustomEvent('app-toast', { detail: { msg, kind, id: ++__toastId } }));
+}
+function Toaster() {
+  const [items, setItems] = useState([]);
+  useEffect(() => {
+    const on = (e) => {
+      const t = e.detail; setItems(x => [...x, t]);
+      setTimeout(() => setItems(x => x.filter(i => i.id !== t.id)), 3800);
+    };
+    window.addEventListener('app-toast', on);
+    return () => window.removeEventListener('app-toast', on);
+  }, []);
+  return (
+    <div className="toaster">
+      {items.map(t => (
+        <div key={t.id} className={'toast ' + t.kind}>
+          <Icon name={{ success: 'checkCircle', error: 'alert', info: 'info' }[t.kind] || 'info'} size={18} />
+          <span>{t.msg}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* ---- Modal (confirmations) ---------------------------------- */
+function Modal({ open, onClose, title, icon, tone, children, footer }) {
+  if (!open) return null;
+  return (
+    <div className="modal-scrim" onClick={onClose}>
+      <div className="modal" onClick={e => e.stopPropagation()} role="dialog" aria-modal="true">
+        <div className="modal-h">
+          {icon && <span className={'modal-ic ' + (tone || '')}><Icon name={icon} size={20} /></span>}
+          <h3>{title}</h3>
+          <button className="btn quiet sm" onClick={onClose} aria-label="Close"><Icon name="x" size={18} /></button>
+        </div>
+        <div className="modal-b">{children}</div>
+        {footer && <div className="modal-f">{footer}</div>}
+      </div>
+    </div>
+  );
+}
+
+Object.assign(window, { Icon, Brand, Button, Badge, Field, Notice, Stat, ScoreBar, Progress, Avatar, bandOf, BAND_COLOR, BAND_LABEL, Delta, toast, Toaster, Modal });
+
+</script>
+
+<script type="text/babel" data-source="app/art.jsx">
+/* ============================================================
+   The Wellbeing App — shared artwork
+   ============================================================ */
+
+function PeopleArt({ ratio = 1.6, label = 'People artwork', maxWidth, focus = 'center' }) {
+  return (
+    <div
+      className="people-art"
+      role="img"
+      aria-label={label}
+      style={{ aspectRatio: String(ratio), maxWidth: maxWidth || '100%' }}
+    >
+      <img src="uploads/people-artwork.jpg" alt="" style={{ objectPosition: focus }} />
+    </div>
+  );
+}
+
+function PeopleScene({ maxWidth = 520 }) {
+  return <PeopleArt ratio={1.5} maxWidth={maxWidth} label="A diverse group of community members" focus="center 48%" />;
+}
+
+function PeopleTrio({ maxWidth = 360 }) {
+  return <HowFlowArt maxWidth={maxWidth} />;
+}
+
+function HowFlowArt({ maxWidth = 380 }) {
+  return (
+    <svg
+      role="img"
+      aria-label="A wellbeing review journey from invitations to anonymous insight"
+      viewBox="0 0 460 360"
+      style={{ width: '100%', maxWidth, height: 'auto', display: 'block' }}
+    >
+      <defs>
+        <filter id="howShadow" x="-25%" y="-25%" width="150%" height="150%">
+          <feDropShadow dx="0" dy="14" stdDeviation="14" floodColor="#0e2f52" floodOpacity=".14" />
+        </filter>
+        <linearGradient id="howPanel" x1="80" y1="54" x2="362" y2="308" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#F7F2E8" />
+          <stop offset="1" stopColor="#DCECF8" />
+        </linearGradient>
+      </defs>
+      <rect x="18" y="18" width="424" height="324" rx="34" fill="url(#howPanel)" />
+      <path d="M73 252 C119 174 174 203 219 137 S317 68 386 126" fill="none" stroke="#0F4A43" strokeWidth="6" strokeLinecap="round" strokeDasharray="12 13" opacity=".9" />
+      <path d="M382 126 l-23 -1 13 -19" fill="none" stroke="#0F4A43" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" opacity=".9" />
+
+      <g transform="translate(138 104)" filter="url(#howShadow)">
+        <rect x="0" y="0" width="190" height="126" rx="18" fill="#16245C" />
+        <rect x="15" y="17" width="160" height="88" rx="10" fill="#FFFFFF" />
+        <rect x="35" y="122" width="120" height="12" rx="6" fill="#16245C" opacity=".42" />
+        <rect x="54" y="139" width="82" height="10" rx="5" fill="#16245C" opacity=".24" />
+        <rect x="34" y="73" width="18" height="20" rx="4" fill="#F6C45D" />
+        <rect x="62" y="55" width="18" height="38" rx="4" fill="#6BAE9B" />
+        <rect x="90" y="39" width="18" height="54" rx="4" fill="#2F6093" />
+        <rect x="118" y="65" width="18" height="28" rx="4" fill="#E88772" />
+        <path d="M33 42 C55 29 74 37 92 30 S125 24 142 36" fill="none" stroke="#0F4A43" strokeWidth="5" strokeLinecap="round" />
+      </g>
+
+      <g transform="translate(48 76)" filter="url(#howShadow)">
+        <rect x="0" y="0" width="118" height="78" rx="18" fill="#FFFFFF" stroke="#D8D5CA" />
+        <path d="M25 28 l34 24 34 -24" fill="none" stroke="#2F6093" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M22 25 h74 v36 h-74z" fill="none" stroke="#2F6093" strokeWidth="5" strokeLinejoin="round" />
+        <circle cx="101" cy="14" r="17" fill="#F6C45D" />
+        <text x="101" y="20" textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight="700" fontSize="18" fill="#16245C">1</text>
+      </g>
+
+      <g transform="translate(318 62)" filter="url(#howShadow)">
+        <rect x="0" y="0" width="92" height="108" rx="22" fill="#FFFFFF" stroke="#D8D5CA" />
+        <path d="M46 22 c19 8 31 9 31 9 v22 c0 27 -18 43 -31 49 c-13 -6 -31 -22 -31 -49 v-22 s12 -1 31 -9z" fill="#DBF1EB" stroke="#0F4A43" strokeWidth="5" strokeLinejoin="round" />
+        <path d="M32 58 l11 11 22 -28" fill="none" stroke="#0F4A43" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="78" cy="18" r="17" fill="#E88772" />
+        <text x="78" y="24" textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight="700" fontSize="18" fill="#fff">3</text>
+      </g>
+
+      <g transform="translate(55 232)" filter="url(#howShadow)">
+        <rect x="0" y="0" width="142" height="70" rx="18" fill="#FFFFFF" stroke="#D8D5CA" />
+        <circle cx="31" cy="35" r="18" fill="#0F4A43" />
+        <path d="M25 35 l5 6 11 -14" fill="none" stroke="#FFFFFF" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+        <rect x="61" y="23" width="56" height="8" rx="4" fill="#16245C" opacity=".22" />
+        <rect x="61" y="40" width="38" height="8" rx="4" fill="#16245C" opacity=".16" />
+        <circle cx="126" cy="17" r="17" fill="#0F4A43" />
+        <text x="126" y="23" textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight="700" fontSize="18" fill="#fff">5</text>
+      </g>
+
+      <g transform="translate(284 234)" filter="url(#howShadow)">
+        <rect x="0" y="0" width="112" height="66" rx="18" fill="#FFFFFF" stroke="#D8D5CA" />
+        <circle cx="29" cy="33" r="15" fill="#F6C45D" />
+        <circle cx="57" cy="33" r="15" fill="#6BAE9B" />
+        <circle cx="85" cy="33" r="15" fill="#2F6093" />
+        <circle cx="97" cy="14" r="17" fill="#2F6093" />
+        <text x="97" y="20" textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight="700" fontSize="18" fill="#fff">4</text>
+      </g>
+
+      <g transform="translate(190 43)" filter="url(#howShadow)">
+        <rect x="0" y="0" width="88" height="56" rx="16" fill="#FFFFFF" stroke="#D8D5CA" />
+        <rect x="20" y="18" width="48" height="7" rx="3.5" fill="#0F4A43" opacity=".25" />
+        <rect x="20" y="31" width="35" height="7" rx="3.5" fill="#0F4A43" opacity=".18" />
+        <circle cx="72" cy="10" r="17" fill="#6BAE9B" />
+        <text x="72" y="16" textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight="700" fontSize="18" fill="#fff">2</text>
+      </g>
+    </svg>
+  );
+}
+
+function SpotPrivacy({ maxWidth = 300 }) {
+  return <PeopleArt ratio={1.25} maxWidth={maxWidth} label="Community members standing together" focus="center 48%" />;
+}
+
+Object.assign(window, { PeopleArt, PeopleScene, PeopleTrio, HowFlowArt, SpotPrivacy });
+
+</script>
+
+<script type="text/babel" data-source="app/data.jsx">
+/* ============================================================
+   The Wellbeing App — sample data for a small UK charity
+   Demo org: Riverside Mind — a community mental-health & advocacy
+   charity (~28 people: staff, volunteers, trustees).
+   ============================================================ */
+
+const ORG = {
+  name: 'Riverside Mind',
+  short: 'Riverside',
+  people: 28,
+  charityNo: '1180042',
+  region: 'England & Wales',
+  about: 'Community mental health support and advocacy across the Riverside area since 2009.',
+};
+
+const QUESTION_SETS = [
+  { id: 'leadership', n: 1, title: 'Leadership and culture', icon: 'award',
+    desc: 'How well leaders set direction, model our values and build trust across the charity.',
+    mins: 4, score: 7.8 },
+  { id: 'workload', n: 2, title: 'Workload and capacity', icon: 'activity',
+    desc: 'Whether expectations are realistic and people have the capacity to do their work well.',
+    mins: 4, score: 4.9 },
+  { id: 'communication', n: 3, title: 'Communication', icon: 'msg',
+    desc: 'How clearly priorities, decisions and changes are shared across teams and volunteers.',
+    mins: 3, score: 6.4 },
+  { id: 'safety', n: 4, title: 'Psychological safety', icon: 'shield',
+    desc: 'Whether people feel able to speak up, raise concerns and make mistakes safely.',
+    mins: 4, score: 5.6 },
+  { id: 'inclusion', n: 5, title: 'Inclusion and belonging', icon: 'users',
+    desc: 'Whether people feel respected, included and able to be themselves at work.',
+    mins: 4, score: 7.1 },
+  { id: 'support', n: 6, title: 'Support and development', icon: 'heart',
+    desc: 'Access to supervision, support and opportunities to learn and grow.',
+    mins: 3, score: 6.0 },
+  { id: 'policies', n: 7, title: 'Policies and practice', icon: 'clipboard',
+    desc: 'Whether policies are clear, fair and actually followed in day-to-day practice.',
+    mins: 3, score: 6.8 },
+  { id: 'overall', n: 8, title: 'Overall wellbeing', icon: 'shieldCheck',
+    desc: 'A short overall reflection on wellbeing, balance and how sustainable work feels.',
+    mins: 3, score: 6.2 },
+];
+
+const STATEMENTS = {
+  leadership: [
+    'Leaders communicate clearly about our priorities.',
+    'I trust the senior team to act in the best interests of the people we support.',
+    'Our leaders model the values we say matter to us.',
+    'Decisions about how we work are made fairly.',
+    'Leaders are visible and approachable when I need them.',
+  ],
+  workload: [
+    'Workload expectations are realistic and manageable.',
+    'I have enough time to do my work to a standard I am proud of.',
+    'I can take my breaks and annual leave without feeling guilty.',
+    'When demand is high, we get the support we need to cope.',
+    'I rarely feel I have to work extra hours just to keep up.',
+  ],
+  communication: [
+    'I find out about changes that affect me in good time.',
+    'Information flows well between staff and volunteers.',
+    'I understand how my work contributes to our mission.',
+  ],
+  safety: [
+    'There are clear routes to raise concerns safely.',
+    'People here feel able to ask for help when they need it.',
+    'I can disagree with a decision without fear of being penalised.',
+    'Mistakes are treated as a chance to learn, not to blame.',
+  ],
+  inclusion: [
+    'People feel respected and included.',
+    'I can be myself at work.',
+    'Everyone has a fair chance to contribute and progress.',
+  ],
+  support: [
+    'I have access to the support I need to do my role well.',
+    'I have regular, useful conversations about my work and development.',
+    'Volunteers are supported as well as paid staff.',
+  ],
+  policies: [
+    'Our policies are clear and easy to find.',
+    'Policies are applied fairly and consistently.',
+    'Day-to-day practice matches what our policies say.',
+  ],
+  overall: [
+    'On balance, working here is good for my wellbeing.',
+    'The way we work feels sustainable over the long term.',
+    'I would recommend Riverside Mind as a good place to work or volunteer.',
+  ],
+};
+
+/* Category results for the open review. Higher = better.
+   prev = same area in the previous (closed) review, for trend. */
+const CATEGORY_RESULTS = [
+  { id: 'leadership',    avg: 7.8, prev: 7.4, bench: 7.1, low: 5.4, high: 9.6 },
+  { id: 'workload',      avg: 4.9, prev: 5.6, bench: 5.4, low: 2.3, high: 7.1 },
+  { id: 'communication', avg: 6.4, prev: 6.1, bench: 6.3, low: 4.2, high: 8.3 },
+  { id: 'safety',        avg: 5.6, prev: 5.2, bench: 6.0, low: 3.1, high: 8.0 },
+  { id: 'inclusion',     avg: 7.1, prev: 7.0, bench: 6.8, low: 5.2, high: 9.2 },
+  { id: 'support',       avg: 6.0, prev: 6.3, bench: 6.2, low: 3.8, high: 8.4 },
+  { id: 'policies',      avg: 6.8, prev: 6.6, bench: 6.5, low: 4.9, high: 8.7 },
+  { id: 'overall',       avg: 6.2, prev: 6.4, bench: 6.3, low: 4.0, high: 8.5 },
+].map(c => {
+  const qs = QUESTION_SETS.find(q => q.id === c.id);
+  return { ...c, title: qs.title, icon: qs.icon, delta: +(c.avg - c.prev).toFixed(1), range: +(c.high - c.low).toFixed(1) };
+});
+
+/* Lowest-scoring individual statements (aggregate only). */
+const LOW_STATEMENTS = [
+  { text: 'I have enough time to do my work to a standard I am proud of.', set: 'Workload and capacity', score: 4.3 },
+  { text: 'When demand is high, we get the support we need to cope.', set: 'Workload and capacity', score: 4.6 },
+  { text: 'I can disagree with a decision without fear of being penalised.', set: 'Psychological safety', score: 5.1 },
+  { text: 'I have regular, useful conversations about my work and development.', set: 'Support and development', score: 5.4 },
+  { text: 'There are clear routes to raise concerns safely.', set: 'Psychological safety', score: 5.5 },
+];
+
+/* Suggested next steps tied to the lowest areas ("so what"). */
+const ACTIONS = {
+  workload: 'Review caseloads and cover arrangements before the summer. A short workload check-in at team meetings can surface pressure early.',
+  safety: 'Reaffirm how concerns can be raised and what happens next. Consider a named contact or an anonymous route for sensitive issues.',
+  support: 'More regular supervision would help — especially for helpline and peer-support volunteers.',
+};
+
+/* Anonymous comments shown alongside results (illustrative, non-identifying). */
+const COMMENTS = [
+  { set: 'Workload and capacity', text: 'We’ve been stretched thin since the outreach grant ended — people are covering several roles and it’s starting to show.' },
+  { set: 'Leadership and culture', text: 'The new CEO has been really visible this year and it’s made a genuine difference to morale.' },
+  { set: 'Psychological safety', text: 'I’d feel more confident raising concerns if it was clearer what happens after you do.' },
+  { set: 'Support and development', text: 'Regular supervision for volunteers on the helpline would make a big difference.' },
+];
+
+const BENCHMARK_LABEL = 'UK charities (DSC sector benchmark)';
+
+/* People — representative subset of the 28 invited. */
+const USERS = [
+  { name: 'Amara Okonkwo', email: 'amara.okonkwo@riverside-mind.org.uk', title: 'Operations Manager', type: 'Staff', role: 'admin', invite: 'active', done: 'done', last: 'Today' },
+  { name: 'Daniel Reeve', email: 'daniel.reeve@riverside-mind.org.uk', title: 'Chief Executive', type: 'Staff', role: 'admin', invite: 'active', done: 'done', last: '2 days ago' },
+  { name: 'Priya Nair', email: 'priya.nair@riverside-mind.org.uk', title: 'Services Manager', type: 'Staff', role: 'user', invite: 'active', done: 'done', last: '3 days ago' },
+  { name: 'Tom Selby', email: 'tom.selby@riverside-mind.org.uk', title: 'Support Worker', type: 'Staff', role: 'user', invite: 'active', done: 'pending', last: 'Yesterday' },
+  { name: 'Fatima Hassan', email: 'fatima.hassan@riverside-mind.org.uk', title: 'Volunteer Coordinator', type: 'Staff', role: 'user', invite: 'active', done: 'done', last: '4 days ago' },
+  { name: 'Jordan Blake', email: 'jordan.blake@riverside-mind.org.uk', title: 'Peer Support Volunteer', type: 'Volunteer', role: 'user', invite: 'active', done: 'notstarted', last: '6 days ago' },
+  { name: 'Sandra Phillips', email: 'sandra.phillips@riverside-mind.org.uk', title: 'Advocacy Worker', type: 'Staff', role: 'user', invite: 'active', done: 'done', last: '5 days ago' },
+  { name: 'Liam Doyle', email: 'liam.doyle@riverside-mind.org.uk', title: 'Fundraising Officer', type: 'Staff', role: 'user', invite: 'invited', done: 'notstarted', last: '—' },
+  { name: 'Grace Adeyemi', email: 'grace.adeyemi@riverside-mind.org.uk', title: 'Trustee', type: 'Trustee', role: 'user', invite: 'active', done: 'done', last: '3 days ago' },
+  { name: 'Robert Finch', email: 'robert.finch@riverside-mind.org.uk', title: 'Chair of Trustees', type: 'Trustee', role: 'user', invite: 'invited', done: 'notstarted', last: '—' },
+  { name: 'Mei Lin Chow', email: 'meilin.chow@riverside-mind.org.uk', title: 'Helpline Volunteer', type: 'Volunteer', role: 'user', invite: 'active', done: 'pending', last: 'Yesterday' },
+  { name: 'Stephen Ward', email: 'stephen.ward@riverside-mind.org.uk', title: 'Finance Officer', type: 'Staff', role: 'user', invite: 'active', done: 'done', last: '2 days ago' },
+];
+
+const REVIEWS = [
+  { id: 'r-2026s', name: 'Spring 2026 wellbeing review', status: 'open',
+    start: '6 May 2026', expiry: '6 Jun 2026', daysLeft: 8, invited: 28, completed: 23, sets: 8 },
+  { id: 'r-2025a', name: 'Autumn 2025 wellbeing review', status: 'closed',
+    start: '1 Oct 2025', expiry: '1 Nov 2025', daysLeft: 0, invited: 26, completed: 24, sets: 8 },
+  { id: 'r-2026q3', name: 'Summer 2026 pulse check', status: 'draft',
+    start: '—', expiry: '14 Aug 2026', daysLeft: 0, invited: 0, completed: 0, sets: 8 },
+  { id: 'r-2025s', name: 'Spring 2025 wellbeing review', status: 'expired',
+    start: '5 May 2025', expiry: '5 Jun 2025', daysLeft: 0, invited: 22, completed: 14, sets: 6 },
+];
+
+/* Superadmin — platform-wide demo data. */
+const SA_ORGS = [
+  { name: 'Riverside Mind', type: 'Registered charity', people: 28, reviews: 4, status: 'Active', joined: 'Feb 2026' },
+  { name: 'Northfield Carers', type: 'Registered charity', people: 18, reviews: 2, status: 'Active', joined: 'Mar 2026' },
+  { name: 'Open Door Youth', type: 'Registered charity', people: 27, reviews: 1, status: 'Active', joined: 'Apr 2026' },
+  { name: 'The Bridge Project', type: 'CIC', people: 9, reviews: 1, status: 'Trial', joined: 'May 2026' },
+  { name: 'Coastline Advocacy', type: 'Registered charity', people: 31, reviews: 3, status: 'Active', joined: 'Jan 2026' },
+];
+
+const FAQS = [
+  { q: 'Can my manager see my individual answers?', a: 'No. The Wellbeing App is built so that no one — not your manager, your organisation admin, or DSC — can see how any individual answered. Admins only ever see results combined across everyone who took part.' },
+  { q: 'When do results become visible?', a: 'Aggregated results stay hidden until at least five people have submitted a review. Below that threshold, admins see completion status only. This protects anonymity in smaller teams, and the same rule applies to any group breakdown.' },
+  { q: 'What does the 0–10 scale mean?', a: 'Each statement is rated from 0 (strongly disagree) to 10 (strongly agree). A higher score means a more positive response, so higher averages are better for wellbeing.' },
+  { q: 'Can I save my answers and finish later?', a: 'Yes. Your progress saves automatically as you go. You can close the review and pick up exactly where you left off, any time before it closes.' },
+  { q: 'What happens after I submit?', a: 'Once you make a final submission for a set, your answers are locked and added to the anonymous totals. You can add an optional anonymous comment for each set before you submit.' },
+  { q: 'Who can take part?', a: 'Anyone your organisation admin invites — staff, volunteers or trustees. Each person receives an email invitation with a secure link to set up their account.' },
+  { q: 'Is our data secure?', a: 'Responses are stored securely in the UK and handled in line with UK GDPR. We only ever process the minimum data needed to run your wellbeing reviews, and we never sell it.' },
+  { q: 'I haven’t received my invitation email.', a: 'Invitations come from no-reply@thewellbeingapp.org.uk. Please check your spam or junk folder first — charity mail filters often catch them. If it still hasn’t arrived, ask your admin to resend it.' },
+];
+
+Object.assign(window, { ORG, QUESTION_SETS, STATEMENTS, CATEGORY_RESULTS, LOW_STATEMENTS, ACTIONS, COMMENTS, BENCHMARK_LABEL, REVIEWS, USERS, SA_ORGS, FAQS });
+
+</script>
+
+<script type="text/babel" data-source="app/public.jsx">
+/* ============================================================
+   The Wellbeing App — public website screens
+   ============================================================ */
+const { useState: useStateP } = React;
+
+function PublicHome({ go }) {
+  const steps = [
+    { icon: 'building', t: 'Register your organisation', d: 'Set up your charity in a few minutes and become its first admin.' },
+    { icon: 'userPlus', t: 'Invite your people', d: 'Add staff, volunteers and trustees by email — they each get a secure link.' },
+    { icon: 'clipboard', t: 'Run a wellbeing review', d: 'Everyone answers confidentially across eight wellbeing areas, at their own pace.' },
+    { icon: 'bars', t: 'See aggregated results', d: 'View clear, anonymous results once enough people have taken part.' },
+  ];
+  return (
+    <div className="page">
+      {/* Hero */}
+      <section style={{ background: 'var(--sky)' }}>
+        <div className="wrap splitcols" style={{ display: 'grid', gridTemplateColumns: '1.25fr 1fr', gap: 48, alignItems: 'center', padding: 'clamp(40px,6vw,72px) var(--page-pad)' }}>
+          <div>
+            <div className="eyebrow">Wellbeing reviews for charities</div>
+            <h1 style={{ fontSize: 'clamp(34px,5vw,54px)', lineHeight: 1.05, margin: '0 0 18px' }}>
+              Understand how your people are really doing.
+            </h1>
+            <p className="lead" style={{ maxWidth: 540, marginBottom: 22 }}>
+              The Wellbeing App is a simple, confidential way for charities and nonprofits to review wellbeing across the whole organisation — and act on what you find.
+            </p>
+            <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 28px', display: 'grid', gap: 10, maxWidth: 540 }}>
+              {['Gather confidential responses from your whole team',
+                'Get a wellbeing score across eight different areas',
+                'See where people agree — and where views differ most',
+                'Protect anonymity with built-in privacy thresholds'].map((t,i) => (
+                <li key={i} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', fontSize: 16 }}>
+                  <Icon name="check" size={20} style={{ color: 'var(--band-good)', marginTop: 1 }} />{t}
+                </li>
+              ))}
+            </ul>
+            <div className="spread">
+              <Button variant="primary" size="lg" iconRight="arrow" onClick={() => go('register')}>Register an organisation</Button>
+              <Button variant="ghost" size="lg" onClick={() => go('how')}>See how it works</Button>
+            </div>
+          </div>
+          <div style={{ display: 'flex', justifyContent: 'center' }}><PeopleScene maxWidth={520} /></div>
+        </div>
+      </section>
+
+      {/* Orange CTA band (Governance-App motif) */}
+      <section style={{ background: 'var(--orange)', padding: '40px 0' }}>
+        <div className="wrap" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 28, flexWrap: 'wrap', textAlign: 'center' }}>
+          <h2 style={{ margin: 0, color: 'var(--navy-900)', fontSize: 'clamp(22px,3vw,30px)' }}>Start your first wellbeing review — it’s free for small charities.</h2>
+          <Button variant="primary" size="lg" iconRight="arrow" onClick={() => go('register')}>Get started</Button>
+        </div>
+      </section>
+
+      {/* How it works preview */}
+      <section className="section">
+        <div className="wrap">
+          <div style={{ textAlign: 'center', maxWidth: 640, margin: '0 auto 40px' }}>
+            <div className="eyebrow">How it works</div>
+            <h2 style={{ fontSize: 'var(--text-3xl)' }}>Four simple steps</h2>
+            <p className="lead">No consultant, no spreadsheets. Set up a review, invite your people, and let The Wellbeing App do the rest.</p>
+          </div>
+          <div className="grid" style={{ gridTemplateColumns: 'repeat(4,1fr)' }}>
+            {steps.map((s,i) => {
+              const tile = [['#FCEBC8','#DA8E0C'],['#E3EEF9','#2f6093'],['#DBF1EB','#16715c'],['#F8DEDC','#c0392b']][i%4];
+              return (
+              <div className="card pad" key={i} style={{ textAlign: 'left' }}>
+                <div className="avatar" style={{ width: 44, height: 44, borderRadius: 12, background: tile[0], color: tile[1] }}><Icon name={s.icon} size={22} /></div>
+                <div style={{ fontFamily: 'var(--font-display-black)', fontWeight: 900, color: 'var(--navy)', fontSize: 13, marginTop: 14 }}>STEP {i+1}</div>
+                <h3 style={{ fontSize: 18, margin: '4px 0 8px' }}>{s.t}</h3>
+                <p className="muted" style={{ fontSize: 14.5, margin: 0 }}>{s.d}</p>
+              </div>
+            );})}
+          </div>
+        </div>
+      </section>
+
+      {/* Privacy reassurance */}
+      <section className="section sky">
+        <div className="wrap base splitcols" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 40, alignItems: 'center' }}>
+          <div>
+            <div className="eyebrow">Confidential by design</div>
+            <h2 style={{ fontSize: 'var(--text-3xl)' }}>Honest answers need real anonymity</h2>
+            <p className="lead" style={{ fontSize: 17 }}>People only tell you the truth when they trust it’s safe. That’s why no one — not managers, not admins, not us — can ever see how an individual responded.</p>
+            <p className="muted" style={{ fontSize: 15 }}>Results are aggregated across everyone who takes part, and stay hidden until at least five people have submitted.</p>
+          </div>
+          <div className="stack" style={{ gap: 14 }}>
+            <Notice kind="privacy" title="Individual answers are never shown">Admins only ever see combined results, never a single person’s responses.</Notice>
+            <Notice kind="info" icon="users" title="Five-response threshold">Below five completed reviews, results stay locked to protect anonymity.</Notice>
+            <Notice kind="success" icon="lock" title="Stored securely in the UK">Handled in line with UK GDPR, with only the minimum data we need.</Notice>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function PublicHow({ go }) {
+  const steps = [
+    { icon: 'building', t: 'Register your organisation', d: 'Create your charity’s account and become its first admin. You’ll add a few details about your organisation and verify your email.' },
+    { icon: 'userPlus', t: 'Invite staff and volunteers', d: 'Add people by email — individually or in bulk. Each receives a secure invitation to set up their own private account. You can invite trustees too.' },
+    { icon: 'clipboard', t: 'People complete the review', d: 'Everyone works through eight short wellbeing areas at their own pace, rating statements from 0 to 10. Progress saves automatically — they can stop and continue later.' },
+    { icon: 'bars', t: 'View aggregated results', d: 'Once at least five people submit, you’ll see clear, anonymous results: averages, highs, lows and the areas with the biggest spread of views.' },
+    { icon: 'refresh', t: 'Take action and repeat', d: 'Use the results to focus conversations and plan changes. Run a fresh review each season to see how wellbeing shifts over time.' },
+  ];
+  return (
+    <div className="page">
+      <section style={{ background: 'var(--sky)' }}>
+        <div className="wrap splitcols" style={{ padding: 'clamp(36px,5vw,60px) var(--page-pad)', display: 'grid', gridTemplateColumns: '1.4fr 1fr', gap: 40, alignItems: 'center' }}>
+          <div>
+            <div className="eyebrow">How it works</div>
+            <h1 style={{ fontSize: 'clamp(30px,4vw,44px)', margin: '0 0 14px' }}>From sign-up to insight in five steps</h1>
+            <p className="lead">A low-friction way to run organisation-wide wellbeing reviews — designed for small charities, trusted by senior teams and trustees.</p>
+          </div>
+          <div style={{ display: 'flex', justifyContent: 'center' }}><HowFlowArt maxWidth={360} /></div>
+        </div>
+      </section>
+      <section className="section">
+        <div className="wrap base" style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+          {steps.map((s,i) => (
+            <div className="card" key={i} style={{ display: 'grid', gridTemplateColumns: '64px 1fr', gap: 22, padding: 24, alignItems: 'start' }}>
+              <div style={{ position: 'relative' }}>
+                <div className="avatar" style={{ width: 56, height: 56, borderRadius: 14, fontSize: 0 }}><Icon name={s.icon} size={26} /></div>
+                <span style={{ position: 'absolute', top: -8, right: -8, background: 'var(--orange)', color: 'var(--navy-900)', width: 26, height: 26, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900, fontSize: 13 }}>{i+1}</span>
+              </div>
+              <div>
+                <h3 style={{ margin: '2px 0 8px', fontSize: 21 }}>{s.t}</h3>
+                <p className="muted" style={{ margin: 0, fontSize: 15.5, maxWidth: 640 }}>{s.d}</p>
+              </div>
+            </div>
+          ))}
+          <div className="card pad" style={{ background: 'var(--navy)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 20, flexWrap: 'wrap', border: 'none' }}>
+            <div>
+              <h3 style={{ color: '#fff', margin: '0 0 4px' }}>Ready to try it with your team?</h3>
+              <p style={{ margin: 0, color: 'rgba(255,255,255,.85)' }}>Register your organisation and run your first review this week.</p>
+            </div>
+            <Button variant="orange" size="lg" iconRight="arrow" onClick={() => go('register')}>Register an organisation</Button>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function PublicHelp({ go }) {
+  const [open, setOpen] = useStateP(0);
+  return (
+    <div className="page">
+      <section style={{ background: 'var(--sky)' }}>
+        <div className="wrap" style={{ padding: 'clamp(36px,5vw,60px) var(--page-pad)', maxWidth: 760 }}>
+          <div className="eyebrow">Help and support</div>
+          <h1 style={{ fontSize: 'clamp(30px,4vw,44px)', margin: '0 0 14px' }}>Questions, answered</h1>
+          <p className="lead">Everything you need to know about anonymity, visibility, your data and how reviews work. Can’t find your answer? We’re a friendly email away.</p>
+        </div>
+      </section>
+      <section className="section">
+        <div className="wrap base" style={{ display: 'grid', gridTemplateColumns: '1.6fr 1fr', gap: 36, alignItems: 'start' }}>
+          <div>
+            <Notice kind="privacy" title="The short version on anonymity">
+              No one can see how you personally answered. Admins only see results combined across everyone — and only once at least five people have submitted.
+            </Notice>
+            <div className="card" style={{ marginTop: 18, overflow: 'hidden' }}>
+              {FAQS.map((f,i) => (
+                <div key={i} style={{ borderBottom: i < FAQS.length-1 ? '1px solid var(--divider)' : 'none' }}>
+                  <button onClick={() => setOpen(open===i?-1:i)} style={{ width: '100%', textAlign: 'left', background: open===i?'var(--navy-50)':'#fff', border: 'none', padding: '18px 22px', display: 'flex', justifyContent: 'space-between', gap: 16, alignItems: 'center' }}>
+                    <span style={{ fontWeight: 600, fontSize: 16, color: 'var(--navy-900)' }}>{f.q}</span>
+                    <Icon name="chevD" size={20} style={{ color: 'var(--navy)', transform: open===i?'rotate(180deg)':'none', transition: 'transform .2s' }} />
+                  </button>
+                  {open===i && <div style={{ padding: '0 22px 20px', color: 'var(--fg-muted)', fontSize: 15, lineHeight: 1.6, maxWidth: 620 }}>{f.a}</div>}
+                </div>
+              ))}
+            </div>
+          </div>
+          <aside className="stack" style={{ gap: 16, position: 'sticky', top: 88 }}>
+            <div className="card pad">
+              <h3 style={{ fontSize: 18, margin: '0 0 6px' }}>Contact support</h3>
+              <p className="muted" style={{ fontSize: 14.5, margin: '0 0 14px' }}>Our team will either help you straight away, or find the right person who can.</p>
+              <div className="row" style={{ marginBottom: 10 }}><Icon name="mail" size={18} style={{ color: 'var(--navy)' }} /><a href="#">help@thewellbeingapp.org.uk</a></div>
+              <div className="row muted" style={{ fontSize: 14 }}><Icon name="clock" size={18} style={{ color: 'var(--navy)' }} />Mon–Fri, 9am–5pm</div>
+            </div>
+            <div className="card pad">
+              <h3 style={{ fontSize: 18, margin: '0 0 6px' }}>New here?</h3>
+              <p className="muted" style={{ fontSize: 14.5, margin: '0 0 14px' }}>See the five steps from sign-up to insight.</p>
+              <Button variant="ghost" block iconRight="arrow" onClick={() => go('how')}>How it works</Button>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+Object.assign(window, { PublicHome, PublicHow, PublicHelp });
+
+</script>
+
+<script type="text/babel" data-source="app/auth.jsx">
+/* ============================================================
+   The Wellbeing App — auth screens
+   ============================================================ */
+const { useState: useStateA } = React;
+
+function AuthShell({ children, art }) {
+  return (
+    <div className="page" style={{ background: 'var(--sky-soft)' }}>
+      <div className="wrap splitcols" style={{ display: 'grid', gridTemplateColumns: art ? '1fr 1fr' : '1fr', gap: 48, alignItems: 'center', padding: 'clamp(32px,5vw,64px) var(--page-pad)', maxWidth: art ? 1080 : 520 }}>
+        {children}
+        {art}
+      </div>
+    </div>
+  );
+}
+
+function AuthAside({ title, points }) {
+  return (
+    <aside className="art-col" style={{ background: 'var(--navy)', borderRadius: 'var(--radius-xl)', padding: 36, color: '#fff', alignSelf: 'stretch', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+      <Brand inverse />
+      <h2 style={{ color: '#fff', marginTop: 28, fontSize: 26, lineHeight: 1.2 }}>{title}</h2>
+      <ul style={{ listStyle: 'none', padding: 0, margin: '20px 0 0', display: 'grid', gap: 14 }}>
+        {points.map((p,i) => (
+          <li key={i} style={{ display: 'flex', gap: 12, alignItems: 'flex-start', color: 'rgba(255,255,255,.9)', fontSize: 15.5, lineHeight: 1.5 }}>
+            <Icon name="check" size={20} style={{ color: 'var(--orange)', marginTop: 1 }} />{p}
+          </li>
+        ))}
+      </ul>
+    </aside>
+  );
+}
+
+function Login({ go }) {
+  const [forgot, setForgot] = useStateA(false);
+  const [sent, setSent] = useStateA(false);
+  const [email, setEmail] = useStateA('amara.okonkwo@riverside-mind.org.uk');
+  const [pwd, setPwd] = useStateA('');
+  const [err, setErr] = useStateA('');
+  const submit = () => {
+    if (!email.includes('@')) { setErr('Please enter a valid email address.'); return; }
+    if (!pwd) { setErr('Please enter your password.'); return; }
+    if (pwd.toLowerCase() === 'wrong') { setErr('Email or password not recognised. Please try again.'); return; }
+    setErr(''); toast('Signed in to Riverside Mind'); go('admin/dashboard');
+  };
+  return (
+    <AuthShell art={<AuthAside title="Welcome back" points={[
+      'Pick up any review exactly where you left off',
+      'Track completion across your organisation',
+      'View confidential, aggregated wellbeing results',
+    ]} />}>
+      <div className="card pad" style={{ padding: 'clamp(24px,3vw,36px)' }}>
+        {!forgot ? (
+          <>
+            <h1 style={{ fontSize: 28, margin: '0 0 6px' }}>Log in</h1>
+            <p className="muted" style={{ margin: '0 0 24px' }}>Sign in to your Wellbeing App account.</p>
+            {err && <Notice kind="warn" icon="alert">{err}</Notice>}
+            <Field label="Email address"><input className={'input' + (err && !email.includes('@') ? ' err' : '')} type="email" value={email} onChange={e=>{setEmail(e.target.value);setErr('');}} /></Field>
+            <Field label="Password"><input className={'input' + (err && (!pwd||pwd.toLowerCase()==='wrong') ? ' err' : '')} type="password" value={pwd} onChange={e=>{setPwd(e.target.value);setErr('');}} placeholder="••••••••••" /></Field>
+            <div className="row between" style={{ marginBottom: 22 }}>
+              <label className="checkrow" style={{ fontSize: 13.5 }}><input type="checkbox" defaultChecked />Keep me signed in</label>
+              <a href="#" onClick={(e)=>{e.preventDefault();setForgot(true);setErr('');}} style={{ fontSize: 14, fontWeight: 600 }}>Forgotten password?</a>
+            </div>
+            <Button variant="primary" block size="lg" iconRight="arrow" onClick={submit}>Log in</Button>
+            <div className="row" style={{ justifyContent: 'center', marginTop: 18, fontSize: 14.5 }}>
+              <span className="muted">New to The Wellbeing App?</span>
+              <a href="#" onClick={(e)=>{e.preventDefault();go('register');}} style={{ fontWeight: 600 }}>Register an organisation</a>
+            </div>
+          </>
+        ) : (
+          <>
+            <h1 style={{ fontSize: 28, margin: '0 0 6px' }}>Reset your password</h1>
+            <p className="muted" style={{ margin: '0 0 24px' }}>Enter your email and we’ll send you a secure link to set a new password.</p>
+            {sent
+              ? <Notice kind="success" title="Check your inbox">If an account exists for that email, a reset link is on its way. The link expires after 60 minutes — remember to check your spam folder.</Notice>
+              : <Field label="Email address" help="The link expires after 60 minutes."><input className="input" type="email" placeholder="you@yourcharity.org.uk" /></Field>}
+            <div style={{ marginTop: 18 }}>
+              {sent
+                ? <Button variant="ghost" block onClick={() => { setForgot(false); setSent(false); }}>← Back to log in</Button>
+                : <Button variant="primary" block size="lg" icon="mail" onClick={() => { setSent(true); toast('Reset link sent'); }}>Send reset link</Button>}
+            </div>
+            {!sent && <div className="row" style={{ justifyContent: 'center', marginTop: 18 }}><a href="#" onClick={(e)=>{e.preventDefault();setForgot(false);}} style={{ fontWeight: 600, fontSize: 14.5 }}>← Back to log in</a></div>}
+          </>
+        )}
+      </div>
+    </AuthShell>
+  );
+}
+
+function Register({ go }) {
+  const [step, setStep] = useStateA(1);
+  const [accepted, setAccepted] = useStateA(false);
+  const total = 3;
+  return (
+    <AuthShell art={<AuthAside title="Set your charity up in minutes" points={[
+      'You’ll be your organisation’s first admin',
+      'Invite staff, volunteers and trustees once you’re in',
+      'No card details — free to get started',
+      'Your data stays in the UK and is never sold',
+    ]} />}>
+      <div className="card pad" style={{ padding: 'clamp(24px,3vw,36px)' }}>
+        <div className="row between" style={{ marginBottom: 6 }}>
+          <h1 style={{ fontSize: 26, margin: 0 }}>Register your organisation</h1>
+          <span className="muted" style={{ fontSize: 13.5, fontWeight: 600 }}>Step {step} of {total}</span>
+        </div>
+        <Progress value={step} total={total} thin />
+        <div style={{ marginTop: 24 }}>
+          {step === 1 && (
+            <>
+              <h3 style={{ fontSize: 17, margin: '0 0 16px' }}>About your organisation</h3>
+              <Field label="Organisation name"><input className="input" placeholder="e.g. Riverside Mind" /></Field>
+              <div className="formgrid">
+                <Field label="Charity / company number" optional><input className="input" placeholder="1180042" /></Field>
+                <Field label="Organisation type">
+                  <select className="select"><option>Registered charity</option><option>CIC</option><option>Charitable trust</option><option>Other nonprofit</option></select>
+                </Field>
+                <Field label="Approx. number of people" help="Staff, volunteers and trustees."><input className="input" type="number" placeholder="28" /></Field>
+                <Field label="Region"><select className="select"><option>England &amp; Wales</option><option>Scotland</option><option>Northern Ireland</option></select></Field>
+              </div>
+            </>
+          )}
+          {step === 2 && (
+            <>
+              <h3 style={{ fontSize: 17, margin: '0 0 16px' }}>Your admin account</h3>
+              <div className="formgrid">
+                <Field label="First name"><input className="input" placeholder="Amara" /></Field>
+                <Field label="Last name"><input className="input" placeholder="Okonkwo" /></Field>
+                <Field label="Your role" optional className="full"><input className="input" placeholder="e.g. Operations Manager" /></Field>
+                <Field label="Work email" help="We’ll send a verification link here."><input className="input" type="email" placeholder="you@yourcharity.org.uk" /></Field>
+                <Field label="Phone" optional><input className="input" type="tel" placeholder="07700 900000" /></Field>
+                <Field label="Create password" className="full" help="At least 10 characters."><input className="input" type="password" /></Field>
+              </div>
+            </>
+          )}
+          {step === 3 && (
+            <>
+              <h3 style={{ fontSize: 17, margin: '0 0 16px' }}>Privacy and consent</h3>
+              <Notice kind="privacy" title="How we protect your people">
+                Individual answers are never shown to anyone. Results are only ever aggregated, and stay hidden until at least five people have submitted.
+              </Notice>
+              <div className="stack" style={{ gap: 14, margin: '20px 0' }}>
+                <label className="checkrow"><input type="checkbox" checked={accepted} onChange={e=>setAccepted(e.target.checked)} />I agree to the <a href="#">terms of use</a> and <a href="#">privacy policy</a>, and confirm I’m authorised to register this organisation.</label>
+                <label className="checkrow"><input type="checkbox" />Email me occasional product updates and wellbeing tips (optional).</label>
+              </div>
+              <Notice kind="warn" icon="mail" title="Check your spam folder">
+                Your verification email comes from <strong style={{ display: 'inline' }}>no-reply@thewellbeingapp.org.uk</strong>. Charity mail filters often catch it — if it’s not in your inbox, look in spam or junk.
+              </Notice>
+            </>
+          )}
+        </div>
+        <div className="row between" style={{ marginTop: 26 }}>
+          {step > 1 ? <Button variant="quiet" icon="chevL" onClick={() => setStep(step-1)}>Back</Button> : <a href="#" onClick={(e)=>{e.preventDefault();go('login');}} style={{ fontSize: 14.5, fontWeight: 600 }}>Already registered? Log in</a>}
+          {step < total
+            ? <Button variant="primary" iconRight="arrow" onClick={() => setStep(step+1)}>Continue</Button>
+            : <Button variant="primary" iconRight="arrow" disabled={!accepted} onClick={() => { toast('Organisation created — verify your email'); go('verify'); }}>Create organisation</Button>}
+        </div>
+      </div>
+    </AuthShell>
+  );
+}
+
+/* ---- Email verification (after registration) --------------- */
+function Verify({ go }) {
+  return (
+    <AuthShell>
+      <div className="card pad" style={{ padding: 'clamp(28px,4vw,40px)', textAlign: 'center' }}>
+        <div className="avatar" style={{ width: 60, height: 60, borderRadius: '50%', background: 'var(--sky)', color: '#2f6093', margin: '0 auto 18px' }}><Icon name="mail" size={28} /></div>
+        <h1 style={{ fontSize: 26, margin: '0 0 8px' }}>Check your inbox</h1>
+        <p className="muted" style={{ margin: '0 auto 20px', maxWidth: 380, fontSize: 15.5 }}>
+          We’ve sent a verification link to <strong style={{ color: 'var(--navy-900)' }}>you@yourcharity.org.uk</strong>. Click it to confirm your email and finish setting up Riverside Mind.
+        </p>
+        <Notice kind="warn" icon="mail" title="Can’t see it?">
+          The email comes from <strong style={{ display: 'inline' }}>no-reply@thewellbeingapp.org.uk</strong>. Charity mail filters often catch it — please check your spam or junk folder.
+        </Notice>
+        <div className="stack" style={{ gap: 10, marginTop: 22 }}>
+          <Button variant="primary" block iconRight="arrow" onClick={() => { toast('Email verified'); go('admin/onboarding'); }}>I’ve verified my email</Button>
+          <Button variant="quiet" onClick={() => toast('Verification email resent', 'info')}>Resend the email</Button>
+        </div>
+      </div>
+    </AuthShell>
+  );
+}
+
+/* ---- Accept invitation (the invitee experience) ------------ */
+function AcceptInvite({ go }) {
+  const [accepted, setAccepted] = useStateA(false);
+  return (
+    <AuthShell art={<AuthAside title="You’ve been invited" points={[
+      'Your answers are completely confidential',
+      'It takes about 25 minutes — save and finish later',
+      'No one can see how you personally responded',
+    ]} />}>
+      <div className="card pad" style={{ padding: 'clamp(24px,3vw,36px)' }}>
+        <div className="row" style={{ gap: 12, marginBottom: 18 }}>
+          <span className="avatar orange" style={{ width: 44, height: 44, borderRadius: 12 }}><Icon name="building" size={22} /></span>
+          <div>
+            <div className="muted" style={{ fontSize: 13 }}>Invitation from</div>
+            <div style={{ fontWeight: 700, color: 'var(--navy-900)', fontSize: 17 }}>Riverside Mind</div>
+          </div>
+        </div>
+        <p style={{ fontSize: 15.5, color: 'var(--fg-muted)', margin: '0 0 20px' }}>
+          <strong style={{ color: 'var(--navy-900)' }}>Amara Okonkwo</strong> (Operations Manager) has invited you to take part in Riverside Mind’s <strong style={{ color: 'var(--navy-900)' }}>Spring 2026 wellbeing review</strong> as a <strong style={{ color: 'var(--navy-900)' }}>Peer Support Volunteer</strong>.
+        </p>
+        <Notice kind="privacy" title="Your answers stay private">
+          Set up your account below. Nothing you submit is ever linked to you — Riverside Mind only sees combined, anonymous results.
+        </Notice>
+        <div style={{ marginTop: 20 }}>
+          <Field label="Your name"><input className="input" defaultValue="Jordan Blake" /></Field>
+          <Field label="Email address" help="This is where your invitation was sent."><input className="input" type="email" defaultValue="jordan.blake@riverside-mind.org.uk" readOnly style={{ background: 'var(--dsc-grey-50)' }} /></Field>
+          <Field label="Create a password" help="At least 10 characters."><input className="input" type="password" /></Field>
+          <label className="checkrow" style={{ marginTop: 4 }}><input type="checkbox" checked={accepted} onChange={e=>setAccepted(e.target.checked)} />I agree to the <a href="#">terms of use</a> and <a href="#">privacy policy</a>.</label>
+        </div>
+        <div style={{ marginTop: 22 }}>
+          <Button variant="primary" block size="lg" iconRight="arrow" disabled={!accepted} onClick={() => { toast('Welcome — your account is ready'); go('user/dashboard'); }}>Create account &amp; start</Button>
+        </div>
+      </div>
+    </AuthShell>
+  );
+}
+
+Object.assign(window, { Login, Register, Verify, AcceptInvite });
+
+</script>
+
+<script type="text/babel" data-source="app/admin.jsx">
+/* ============================================================
+   The Wellbeing App — organisation admin screens
+   ============================================================ */
+const { useState: useStateAd } = React;
+
+function ReviewSelect({ value, onChange }) {
+  return (
+    <div className="row" style={{ gap: 8 }}>
+      <Icon name="clipboard" size={18} style={{ color: 'var(--navy)' }} />
+      <select className="select" style={{ width: 'auto', minWidth: 240, fontWeight: 600 }} value={value} onChange={e=>onChange(e.target.value)}>
+        {REVIEWS.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}
+      </select>
+    </div>
+  );
+}
+
+/* ---- First-run onboarding (fresh organisation) ------------- */
+function AdminOnboarding({ go }) {
+  const tasks = [
+    { icon: 'clipboard', t: 'Create your first review', d: 'Set a name and closing date — all eight wellbeing areas are included automatically.', cta: 'Create review', route: 'admin/create' },
+    { icon: 'userPlus', t: 'Invite your team', d: 'Add staff, volunteers and trustees by email. They each get a secure link to take part.', cta: 'Invite people', route: 'admin/users' },
+    { icon: 'eyeOff', t: 'Reassure people it’s confidential', d: 'Results are aggregated only, and stay hidden until at least five people respond.', cta: 'See what people get', route: 'help' },
+  ];
+  return (
+    <div className="appwrap">
+      <div className="crumbs"><span>Riverside Mind</span><span className="sep">/</span><span>Getting started</span></div>
+      <h1 className="ttl" style={{ marginBottom: 4 }}>Welcome to The Wellbeing App, Amara</h1>
+      <p className="sub" style={{ marginBottom: 24 }}>Your organisation is set up. Here are three quick steps to run your first wellbeing review.</p>
+
+      <div className="stack" style={{ gap: 14 }}>
+        {tasks.map((t,i) => (
+          <div className="card pad" key={i} style={{ display: 'grid', gridTemplateColumns: '52px 1fr auto', gap: 18, alignItems: 'center' }}>
+            <div className="avatar" style={{ width: 48, height: 48, borderRadius: 12 }}><Icon name={t.icon} size={22} /></div>
+            <div>
+              <div className="row" style={{ gap: 9 }}><span style={{ fontWeight: 700, color: 'var(--navy)', fontSize: 12.5 }}>STEP {i+1}</span></div>
+              <h3 style={{ margin: '2px 0 4px', fontSize: 18 }}>{t.t}</h3>
+              <p className="muted" style={{ margin: 0, fontSize: 14.5, maxWidth: 560 }}>{t.d}</p>
+            </div>
+            <Button variant={i===0?'primary':'ghost'} iconRight="arrow" onClick={()=>go(t.route)}>{t.cta}</Button>
+          </div>
+        ))}
+      </div>
+
+      <div className="onbgrid" style={{ marginTop: 24 }}>
+        <div className="card" style={{ borderStyle: 'dashed' }}>
+          <div className="card-h"><h3 style={{ fontSize: 16 }}>Your reviews</h3></div>
+          <div className="card-b" style={{ textAlign: 'center', padding: '32px 22px' }}>
+            <Icon name="clipboard" size={26} style={{ color: 'var(--dsc-grey-300)' }} />
+            <p className="muted" style={{ fontSize: 14, margin: '10px 0 14px' }}>No reviews yet. Create one to get started.</p>
+            <Button variant="subtle" size="sm" icon="plus" onClick={()=>go('admin/create')}>Create review</Button>
+          </div>
+        </div>
+        <div className="card" style={{ borderStyle: 'dashed' }}>
+          <div className="card-h"><h3 style={{ fontSize: 16 }}>Your people</h3></div>
+          <div className="card-b" style={{ textAlign: 'center', padding: '32px 22px' }}>
+            <Icon name="users" size={26} style={{ color: 'var(--dsc-grey-300)' }} />
+            <p className="muted" style={{ fontSize: 14, margin: '10px 0 14px' }}>No one invited yet. Add your team when you’re ready.</p>
+            <Button variant="subtle" size="sm" icon="userPlus" onClick={()=>go('admin/users')}>Invite people</Button>
+          </div>
+        </div>
+      </div>
+
+      <div className="card pad" style={{ marginTop: 16, background: 'var(--navy-50)', borderColor: 'var(--navy-100)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
+        <span className="muted" style={{ fontSize: 14 }}>Want to see what a live organisation looks like with results in?</span>
+        <Button variant="ghost" size="sm" iconRight="arrow" onClick={()=>go('admin/dashboard')}>Explore with sample data</Button>
+      </div>
+    </div>
+  );
+}
+
+/* ---- Admin Dashboard --------------------------------------- */
+function AdminDashboard({ go }) {
+  const [rid, setRid] = useStateAd('r-2026s');
+  const review = REVIEWS.find(r => r.id === rid);
+  const enough = review.completed >= 5;
+  const rate = review.invited ? Math.round(review.completed / review.invited * 100) : 0;
+  const orgAvg = +(CATEGORY_RESULTS.reduce((s,c)=>s+c.avg,0)/CATEGORY_RESULTS.length).toFixed(1);
+  const orgPrev = +(CATEGORY_RESULTS.reduce((s,c)=>s+c.prev,0)/CATEGORY_RESULTS.length).toFixed(1);
+
+  const sorted = [...CATEGORY_RESULTS].sort((a,b)=>b.avg-a.avg);
+  const highest = sorted.slice(0,3);
+  const lowest = [...sorted].reverse().slice(0,3);
+  const ranges = [...CATEGORY_RESULTS].sort((a,b)=>b.range-a.range).slice(0,3);
+
+  return (
+    <div className="appwrap">
+      <div className="pagehead">
+        <div>
+          <div className="crumbs"><span>{ORG.name}</span><span className="sep">/</span><span>Dashboard</span></div>
+          <h1 className="ttl">Wellbeing dashboard</h1>
+          <p className="sub">A confidential, organisation-wide view of how your people are doing.</p>
+        </div>
+        <div className="spread">
+          <Button variant="ghost" icon="download" onClick={()=>go('admin/results')}>Export</Button>
+          <Button variant="primary" icon="plus" onClick={()=>go('admin/create')}>New review</Button>
+        </div>
+      </div>
+
+      <div className="card pad" style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap', marginBottom: 20 }}>
+        <ReviewSelect value={rid} onChange={setRid} />
+        <span style={{ width: 1, height: 28, background: 'var(--divider)' }} />
+        <div className="row" style={{ gap: 8 }}><Badge kind={review.status} dot>{review.status[0].toUpperCase()+review.status.slice(1)}</Badge>
+          {review.status==='open' && <span className="muted" style={{ fontSize: 13.5 }}><Icon name="clock" size={14} style={{ verticalAlign: '-2px' }} /> {review.daysLeft} days left · closes {review.expiry}</span>}</div>
+        <div style={{ marginLeft: 'auto' }} className="row">
+          <Icon name="filter" size={16} style={{ color: 'var(--fg-muted)' }} />
+          <select className="select sm" style={{ width: 'auto', padding: '8px 12px', fontSize: 13.5 }}><option>All people</option><option>Staff only</option><option>Volunteers only</option><option>Trustees only</option></select>
+        </div>
+      </div>
+
+      <div className="kpi-strip" style={{ marginBottom: 20 }}>
+        <Stat icon="users" label="Invited" value={review.invited} meta="Across staff, volunteers & trustees" />
+        <Stat icon="checkCircle" label="Completed" value={review.completed} unit={`/ ${review.invited}`} meta={`${rate}% completion rate`} />
+        <div className="stat">
+          <div className="k"><Icon name="activity" size={15} />Overall average</div>
+          <div className="v">{enough ? orgAvg : '—'}{enough && <small> / 10</small>}</div>
+          <div className="meta">{enough ? <>vs Autumn 2025 <Delta value={+(orgAvg-orgPrev).toFixed(1)} /></> : 'Hidden until 5 responses'}</div>
+        </div>
+        <div className="stat" style={{ background: enough ? 'var(--band-good-100)' : 'var(--orange-100)', borderColor: enough ? '#b7e3d6' : '#f3d59a' }}>
+          <div className="k" style={{ color: enough ? '#14624f' : 'var(--orange-700)' }}><Icon name={enough?'shieldCheck':'lock'} size={15} />Privacy threshold</div>
+          <div className="v" style={{ fontSize: 22, color: enough ? '#14624f' : 'var(--orange-700)', marginTop: 12 }}>{enough ? 'Results unlocked' : 'Locked'}</div>
+          <div className="meta" style={{ color: enough ? '#14624f' : 'var(--orange-700)' }}>{enough ? '5+ responses — anonymity protected' : `${5-review.completed} more needed to show results`}</div>
+        </div>
+      </div>
+
+      {!enough ? (
+        <div className="card pad emptygrid" style={{ display: 'grid', gridTemplateColumns: '300px 1fr', gap: 28, alignItems: 'center', background: 'var(--navy-50)', borderColor: 'var(--navy-100)' }}>
+          <div style={{ display: 'flex', justifyContent: 'center' }}><SpotPrivacy maxWidth={280} /></div>
+          <div>
+            <h2 style={{ fontSize: 22, margin: '0 0 8px' }}>Detailed results are hidden for now</h2>
+            <p className="muted" style={{ fontSize: 15.5, maxWidth: 520, marginBottom: 16 }}>To protect anonymity, category results only appear once at least five people have submitted this review. So far {review.completed} {review.completed===1?'person has':'people have'} completed it — you can still track completion and send reminders.</p>
+            <div className="spread"><Button variant="primary" icon="send" onClick={()=>{ toast('Reminders sent to people who haven’t finished'); go('admin/users'); }}>Send reminders</Button></div>
+          </div>
+        </div>
+      ) : (
+        <>
+          <div className="row between" style={{ margin: '6px 2px 14px' }}>
+            <h2 style={{ fontSize: 20, margin: 0 }}>Category summaries</h2>
+            <Button variant="quiet" size="sm" iconRight="arrow" onClick={()=>go('admin/results')}>Full results &amp; reports</Button>
+          </div>
+          <div className="tbl-wrap" style={{ marginBottom: 24 }}>
+            <table className="tbl">
+              <thead><tr><th>Wellbeing area</th><th style={{ width: '30%' }}>Average score</th><th>Trend</th><th>Band</th><th style={{ textAlign:'right' }}>Range</th></tr></thead>
+              <tbody>
+                {CATEGORY_RESULTS.map(c => (
+                  <tr key={c.id} style={{ cursor: 'pointer' }} onClick={()=>go('admin/results')}>
+                    <td><div className="row" style={{ gap: 10 }}><Icon name={c.icon} size={18} style={{ color: 'var(--navy)' }} /><span className="who">{c.title}</span></div></td>
+                    <td><ScoreBar score={c.avg} /></td>
+                    <td><Delta value={c.delta} /></td>
+                    <td><Badge kind={{good:'open',ok:'invited',watch:'pending',low:'expired'}[bandOf(c.avg)]} dot>{BAND_LABEL[bandOf(c.avg)]}</Badge></td>
+                    <td style={{ textAlign: 'right' }} className="muted">{c.range.toFixed(1)} pts</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="grid" style={{ gridTemplateColumns: 'repeat(3,1fr)' }}>
+            <HighlightCard title="Highest scores" tone="good" icon="trending" items={highest} field="avg" suffix="" />
+            <HighlightCard title="Lowest scores" tone="low" icon="trendingDown" items={lowest} field="avg" suffix="" />
+            <HighlightCard title="Biggest ranges" tone="watch" icon="arrowsH" items={ranges} field="range" suffix=" pts" note="Where views differ most" />
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+function HighlightCard({ title, tone, icon, items, field, suffix, note }) {
+  const color = { good: 'var(--band-good)', low: 'var(--band-low)', watch: 'var(--band-watch)' }[tone];
+  return (
+    <div className="card">
+      <div className="card-h"><h3 style={{ fontSize: 16 }}>{title}</h3><Icon name={icon} size={18} style={{ color }} /></div>
+      <div className="card-b" style={{ padding: 0 }}>
+        {items.map((c,i) => (
+          <div key={c.id} className="row between" style={{ padding: '13px 22px', borderBottom: i<items.length-1?'1px solid var(--divider)':'none' }}>
+            <div className="row" style={{ gap: 10, minWidth: 0 }}><Icon name={c.icon} size={16} style={{ color: 'var(--fg-muted)' }} /><span style={{ fontSize: 14.5, fontWeight: 600, color: 'var(--navy-900)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.title}</span></div>
+            <span style={{ fontFamily: 'var(--font-display-bold)', fontWeight: 700, color, fontSize: 16 }}>{c[field].toFixed(1)}{suffix}</span>
+          </div>
+        ))}
+        {note && <div className="muted" style={{ padding: '12px 22px', fontSize: 13 }}>{note}</div>}
+      </div>
+    </div>
+  );
+}
+
+/* ---- Reviews List ------------------------------------------ */
+function AdminReviews({ go }) {
+  const [manage, setManage] = useStateAd(null); // review being managed
+  const close = () => setManage(null);
+  return (
+    <div className="appwrap">
+      <div className="pagehead">
+        <div>
+          <div className="crumbs"><span>{ORG.name}</span><span className="sep">/</span><span>Reviews</span></div>
+          <h1 className="ttl">Reviews</h1>
+          <p className="sub">Create, open and close wellbeing reviews for your organisation.</p>
+        </div>
+        <Button variant="primary" icon="plus" onClick={()=>go('admin/create')}>New review</Button>
+      </div>
+      <div className="tbl-wrap">
+        <table className="tbl">
+          <thead><tr><th>Review</th><th>Status</th><th>Dates</th><th style={{ width: '20%' }}>Completion</th><th></th></tr></thead>
+          <tbody>
+            {REVIEWS.map(r => {
+              const rate = r.invited ? Math.round(r.completed/r.invited*100) : 0;
+              return (
+                <tr key={r.id}>
+                  <td><div className="who">{r.name}</div><div className="sub">{r.sets} question sets included</div></td>
+                  <td><Badge kind={r.status} dot>{r.status[0].toUpperCase()+r.status.slice(1)}</Badge></td>
+                  <td className="muted" style={{ fontSize: 13.5 }}>{r.start !== '—' ? <>Opened {r.start}<br/></> : null}{r.status==='open'?`Closes ${r.expiry}`:r.status==='draft'?`Planned close ${r.expiry}`:`Closed ${r.expiry}`}</td>
+                  <td>{r.invited ? <><Progress value={r.completed} total={r.invited} kind="good" thin /><div className="sub" style={{ marginTop: 6 }}>{r.completed} of {r.invited} · {rate}%</div></> : <span className="subtle">Not opened</span>}</td>
+                  <td><div className="rowactions">
+                    {r.status==='draft'
+                      ? <Button variant="subtle" size="sm" onClick={()=>go('admin/create')}>Edit</Button>
+                      : <Button variant="subtle" size="sm" onClick={()=>go('admin/results')}>View results</Button>}
+                    <Button variant="quiet" size="sm" title="Manage" onClick={()=>setManage(r)}><Icon name="dots" size={16} /></Button>
+                  </div></td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      <Modal open={!!manage} onClose={close} icon="clipboard" title={manage ? manage.name : ''}
+        footer={<Button variant="quiet" onClick={close}>Close</Button>}>
+        {manage && <>
+          <p style={{ marginTop: 0 }}>This review is <strong>{manage.status}</strong>. Choose what you’d like to do.</p>
+          <div className="stack" style={{ gap: 10, marginTop: 6 }}>
+            {manage.status==='draft' && <Button variant="primary" icon="play" block onClick={()=>{ toast('Review opened — invitations can now be sent'); close(); }}>Open review now</Button>}
+            {manage.status==='open' && <Button variant="ghost" icon="clock" block onClick={()=>{ toast('Closing date extended by 7 days'); close(); }}>Extend closing date</Button>}
+            {manage.status==='open' && <Button variant="danger" icon="lock" block onClick={()=>{ toast('Review closed early'); close(); }}>Close review early</Button>}
+            {(manage.status==='closed'||manage.status==='expired') && <Button variant="ghost" icon="download" block onClick={()=>{ go('admin/results'); close(); }}>View results &amp; export</Button>}
+            <Button variant="subtle" icon="layers" block onClick={()=>{ toast('Review duplicated as a new draft'); close(); }}>Duplicate as new draft</Button>
+          </div>
+          {manage.status==='open' && <p className="subtle" style={{ fontSize: 12.5, marginTop: 14, marginBottom: 0 }}>Closing a review locks all responses. People who haven’t finished won’t be able to submit.</p>}
+        </>}
+      </Modal>
+    </div>
+  );
+}
+
+/* ---- Create Review ----------------------------------------- */
+function AdminCreate({ go }) {
+  const [status, setStatus] = useStateAd('open');
+  return (
+    <div className="appwrap">
+      <div className="crumbs"><a href="#" onClick={(e)=>{e.preventDefault();go('admin/reviews');}}>Reviews</a><span className="sep">/</span><span>New review</span></div>
+      <h1 className="ttl" style={{ marginBottom: 24 }}>Create a review</h1>
+      <div className="splitcols" style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr', gap: 28, alignItems: 'start' }}>
+        <div className="card pad">
+          <Field label="Review name" help="People will see this name when they’re invited."><input className="input" defaultValue="Spring 2026 wellbeing review" /></Field>
+          <div className="formgrid">
+            <Field label="Start date" optional help="Leave blank to open immediately."><input className="input" type="date" /></Field>
+            <Field label="Closing date" help="Responses lock after this date."><input className="input" type="date" defaultValue="2026-06-06" /></Field>
+          </div>
+          <Field label="Status">
+            <div className="tag-set">
+              {['draft','open','closed'].map(s => (
+                <button key={s} className={'pill' + (status===s?' on':'')} onClick={()=>setStatus(s)}>
+                  <Icon name={s==='draft'?'edit':s==='open'?'play':'lock'} size={14} />{s[0].toUpperCase()+s.slice(1)}
+                </button>
+              ))}
+            </div>
+          </Field>
+          <hr className="divline" style={{ margin: '8px 0 18px' }} />
+          <Notice kind="info" icon="layers" title="All active question sets are included automatically">
+            This review will include all eight active wellbeing areas. To change which sets are active, ask your DSC administrator.
+          </Notice>
+          <div className="row" style={{ marginTop: 24, gap: 10 }}>
+            <Button variant="primary" icon="check" onClick={()=>{ toast('Review created'); go('admin/reviews'); }}>Create review</Button>
+            <Button variant="quiet" onClick={()=>go('admin/reviews')}>Cancel</Button>
+          </div>
+        </div>
+        <aside className="card pad">
+          <h3 style={{ fontSize: 16, margin: '0 0 14px' }}>Included question sets</h3>
+          <div className="stack" style={{ gap: 0 }}>
+            {QUESTION_SETS.map((q,i) => (
+              <div key={q.id} className="row" style={{ gap: 10, padding: '9px 0', borderBottom: i<QUESTION_SETS.length-1?'1px solid var(--divider)':'none' }}>
+                <Icon name="check" size={16} style={{ color: 'var(--band-good)' }} />
+                <span style={{ fontSize: 14, color: 'var(--navy-900)' }}>{q.title}</span>
+                <span className="subtle" style={{ marginLeft: 'auto', fontSize: 12.5 }}>~{q.mins} min</span>
+              </div>
+            ))}
+          </div>
+        </aside>
+      </div>
+    </div>
+  );
+}
+
+/* ---- Users / Invitations ----------------------------------- */
+function AdminUsers({ go }) {
+  const [adding, setAdding] = useStateAd(false);
+  const [bulk, setBulk] = useStateAd(false);
+  const [preview, setPreview] = useStateAd(false);
+  const [email, setEmail] = useStateAd('');
+  const [err, setErr] = useStateAd('');
+  const counts = {
+    invited: ORG.people,
+    active: USERS.filter(u=>u.invite==='active').length,
+    done: USERS.filter(u=>u.done==='done').length,
+  };
+  const send = () => {
+    if (!bulk) {
+      if (!email.includes('@')) { setErr('Enter a valid email address.'); return; }
+      if (USERS.some(u => u.email.toLowerCase() === email.trim().toLowerCase())) { setErr('That person has already been invited.'); return; }
+    }
+    setErr(''); setAdding(false); setEmail('');
+    toast(bulk ? 'Invitations sent' : 'Invitation sent');
+  };
+  return (
+    <div className="appwrap">
+      <div className="pagehead">
+        <div>
+          <div className="crumbs"><span>{ORG.name}</span><span className="sep">/</span><span>People</span></div>
+          <h1 className="ttl">People &amp; invitations</h1>
+          <p className="sub">Invite staff, volunteers and trustees, and track who has taken part.</p>
+        </div>
+        <Button variant="primary" icon="userPlus" onClick={()=>setAdding(!adding)}>Invite people</Button>
+      </div>
+
+      <div className="kpi-strip" style={{ gridTemplateColumns: 'repeat(3,1fr)', marginBottom: 20 }}>
+        <Stat icon="users" label="Invited" value={counts.invited} meta="Staff, volunteers & trustees" />
+        <Stat icon="user" label="Active accounts" value={USERS.filter(u=>u.invite==='active').length + 13} unit={`/ ${counts.invited}`} meta="Accepted their invitation" />
+        <Stat icon="checkCircle" label="Completed current review" value={23} unit={`/ ${counts.invited}`} meta="82% completion rate" />
+      </div>
+
+      {adding && (
+        <div className="card pad" style={{ marginBottom: 20, borderColor: 'var(--navy-300)' }}>
+          <div className="row between" style={{ marginBottom: 16 }}>
+            <h3 style={{ margin: 0, fontSize: 17 }}>Invite people</h3>
+            <div className="row" style={{ gap: 6 }}>
+              <button className={'pill' + (!bulk?' on':'')} onClick={()=>{setBulk(false);setErr('');}}><Icon name="user" size={14}/>One person</button>
+              <button className={'pill' + (bulk?' on':'')} onClick={()=>{setBulk(true);setErr('');}}><Icon name="users" size={14}/>Bulk</button>
+              <button className="btn quiet sm" onClick={()=>{setAdding(false);setErr('');}}><Icon name="x" size={16}/></button>
+            </div>
+          </div>
+          {err && <Notice kind="warn" icon="alert">{err}</Notice>}
+          {!bulk ? (
+            <div className="formgrid" style={{ marginTop: err?12:0 }}>
+              <Field label="Full name"><input className="input" placeholder="Jordan Blake" /></Field>
+              <Field label="Email address" error={err && !email.includes('@') ? ' ' : null}><input className={'input'+(err?' err':'')} type="email" value={email} onChange={e=>{setEmail(e.target.value);setErr('');}} placeholder="jordan@yourcharity.org.uk" /></Field>
+              <Field label="Person type"><select className="select"><option>Staff</option><option>Volunteer</option><option>Trustee</option></select></Field>
+              <Field label="Access level"><select className="select"><option>Standard user</option><option>Organisation admin</option></select></Field>
+            </div>
+          ) : (
+            <Field label="Paste email addresses" help="One per line, or comma-separated. Everyone is added as a standard user." >
+              <textarea className="textarea" placeholder={"tom.selby@yourcharity.org.uk\npriya.nair@yourcharity.org.uk\n…"}></textarea>
+            </Field>
+          )}
+          <div className="row between" style={{ marginTop: 8 }}>
+            <Button variant="quiet" size="sm" icon="mail" onClick={()=>setPreview(true)}>Preview invitation email</Button>
+            <Button variant="primary" icon="send" onClick={send}>{bulk?'Send invitations':'Send invitation'}</Button>
+          </div>
+        </div>
+      )}
+
+      <div className="tbl-wrap">
+        <table className="tbl">
+          <thead><tr><th>Name</th><th>Type</th><th>Access</th><th>Invite</th><th>Current review</th><th>Last active</th><th></th></tr></thead>
+          <tbody>
+            {USERS.map((u,i) => (
+              <tr key={i}>
+                <td><div className="row" style={{ gap: 11 }}><Avatar name={u.name} tone={u.role==='admin'?'':'sky'} /><div><div className="who">{u.name}</div><div className="sub">{u.title}</div></div></div></td>
+                <td className="muted" style={{ fontSize: 13.5 }}>{u.type}</td>
+                <td><Badge kind={u.role}>{u.role==='admin'?'Admin':'User'}</Badge></td>
+                <td><Badge kind={u.invite} dot>{u.invite==='active'?'Accepted':'Invited'}</Badge></td>
+                <td><Badge kind={u.done}>{ {done:'Completed', pending:'In progress', notstarted:'Not started'}[u.done] }</Badge></td>
+                <td className="subtle" style={{ fontSize: 13 }}>{u.last}</td>
+                <td><div className="rowactions">
+                  {u.invite==='invited' && <Button variant="subtle" size="sm" icon="refresh" onClick={()=>toast(`Invitation resent to ${u.name.split(' ')[0]}`)}>Resend</Button>}
+                  <Button variant="quiet" size="sm" title="More"><Icon name="dots" size={16} /></Button>
+                </div></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="muted" style={{ fontSize: 13, marginTop: 14, display: 'flex', gap: 8, alignItems: 'center' }}>
+        <Icon name="eyeOff" size={15} /> Showing 12 of {ORG.people} people. You can see who has <strong style={{ color: 'var(--fg-muted)' }}>completed</strong> a review — but never how anyone answered.
+      </p>
+
+      <Modal open={preview} onClose={()=>setPreview(false)} icon="mail" title="Invitation email preview"
+        footer={<><Button variant="quiet" onClick={()=>setPreview(false)}>Close</Button><Button variant="primary" icon="send" onClick={()=>{setPreview(false);}}>Looks good</Button></>}>
+        <div style={{ border: '1px solid var(--border)', borderRadius: 10, overflow: 'hidden' }}>
+          <div style={{ background: 'var(--navy)', padding: '14px 16px', color: '#fff', fontWeight: 700, fontSize: 14 }}>The Wellbeing App</div>
+          <div style={{ padding: 18, fontSize: 13.5, lineHeight: 1.6, color: 'var(--fg)' }}>
+            <p style={{ marginTop: 0 }}>Hello,</p>
+            <p><strong>Amara Okonkwo</strong> at <strong>Riverside Mind</strong> has invited you to take part in a confidential wellbeing review.</p>
+            <p>It takes about 25 minutes, your answers are completely private, and you can stop and continue any time.</p>
+            <p style={{ textAlign: 'center', margin: '18px 0' }}><span className="btn primary sm" style={{ display: 'inline-flex' }}>Accept your invitation →</span></p>
+            <p className="subtle" style={{ fontSize: 12 }}>If the button doesn’t work, copy this link into your browser. This invitation is just for you — please don’t forward it.</p>
+          </div>
+        </div>
+      </Modal>
+    </div>
+  );
+}
+
+/* ---- Settings: profile, admins, data & privacy ------------- */
+function AdminSettings({ go }) {
+  const [tab, setTab] = useStateAd('org');
+  const [del, setDel] = useStateAd(false);
+  const admins = USERS.filter(u => u.role === 'admin');
+  return (
+    <div className="appwrap">
+      <div className="crumbs"><span>{ORG.name}</span><span className="sep">/</span><span>Settings</span></div>
+      <h1 className="ttl" style={{ marginBottom: 20 }}>Settings</h1>
+      <div className="tabs">
+        {[['org','Organisation'],['admins','Admins'],['data','Data & privacy']].map(([id,l]) =>
+          <button key={id} className={tab===id?'on':''} onClick={()=>setTab(id)}>{l}</button>)}
+      </div>
+
+      {tab==='org' && (
+        <div className="card pad" style={{ maxWidth: 640 }}>
+          <Field label="Organisation name"><input className="input" defaultValue={ORG.name} /></Field>
+          <div className="formgrid">
+            <Field label="Charity number"><input className="input" defaultValue={ORG.charityNo} /></Field>
+            <Field label="Region"><select className="select"><option>England &amp; Wales</option><option>Scotland</option><option>Northern Ireland</option></select></Field>
+          </div>
+          <Field label="About your organisation" optional><textarea className="textarea" defaultValue={ORG.about}></textarea></Field>
+          <Button variant="primary" icon="save" onClick={()=>toast('Organisation details saved')}>Save changes</Button>
+        </div>
+      )}
+
+      {tab==='admins' && (
+        <div style={{ maxWidth: 720 }}>
+          <Notice kind="info" icon="users" title="Admins manage reviews, invitations and results">Like everyone else, admins can never see individual answers — only aggregated results.</Notice>
+          <div className="tbl-wrap" style={{ marginTop: 16 }}>
+            <table className="tbl">
+              <thead><tr><th>Name</th><th>Role</th><th>Email</th><th></th></tr></thead>
+              <tbody>
+                {admins.map((a,i)=>(
+                  <tr key={i}>
+                    <td><div className="row" style={{ gap: 11 }}><Avatar name={a.name} /><span className="who">{a.name}</span></div></td>
+                    <td className="muted">{a.title}</td>
+                    <td className="muted" style={{ fontSize: 13.5 }}>{a.email}</td>
+                    <td><div className="rowactions"><Button variant="quiet" size="sm" onClick={()=>toast('Admin access removed')}>Remove admin</Button></div></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div style={{ marginTop: 14 }}><Button variant="ghost" icon="userPlus" onClick={()=>{ go('admin/users'); }}>Make someone an admin</Button></div>
+        </div>
+      )}
+
+      {tab==='data' && (
+        <div style={{ maxWidth: 680, display: 'grid', gap: 16 }}>
+          <Notice kind="privacy" title="Your data, your control">
+            Responses are stored securely in the UK and handled in line with UK GDPR. We only process the minimum data needed to run your reviews, and we never sell it.
+          </Notice>
+          <div className="card pad">
+            <h3 style={{ fontSize: 16, margin: '0 0 6px' }}>Export organisation data</h3>
+            <p className="muted" style={{ fontSize: 14, margin: '0 0 14px' }}>Download all of your aggregated results and review history. Individual responses are never included.</p>
+            <Button variant="ghost" icon="download" onClick={()=>toast('Preparing your export — we’ll email a secure link')}>Export all data</Button>
+          </div>
+          <div className="card pad" style={{ borderColor: 'var(--band-low-100)' }}>
+            <h3 style={{ fontSize: 16, margin: '0 0 6px' }}>Delete organisation</h3>
+            <p className="muted" style={{ fontSize: 14, margin: '0 0 14px' }}>Permanently remove Riverside Mind and all its reviews and data. This can’t be undone.</p>
+            <Button variant="danger" icon="trash" onClick={()=>setDel(true)}>Delete organisation</Button>
+          </div>
+        </div>
+      )}
+
+      <Modal open={del} onClose={()=>setDel(false)} icon="trash" tone="danger" title="Delete Riverside Mind?"
+        footer={<><Button variant="quiet" onClick={()=>setDel(false)}>Cancel</Button><Button variant="danger" icon="trash" onClick={()=>{ setDel(false); toast('Deletion requested — confirm via the email we sent', 'info'); }}>Delete everything</Button></>}>
+        <p style={{ marginTop: 0 }}>This permanently removes the organisation, all reviews, all responses and all reports. <strong>This can’t be undone.</strong></p>
+        <p style={{ marginBottom: 0 }}>For safety, we’ll email the account owner to confirm before anything is deleted.</p>
+      </Modal>
+    </div>
+  );
+}
+
+Object.assign(window, { AdminOnboarding, AdminDashboard, AdminReviews, AdminCreate, AdminUsers, AdminSettings, ReviewSelect, HighlightCard });
+
+</script>
+
+<script type="text/babel" data-source="app/user.jsx">
+/* ============================================================
+   The Wellbeing App — standard user screens
+   ============================================================ */
+const { useState: useStateU, useEffect: useEffectU } = React;
+
+/* ---- User Dashboard ---------------------------------------- */
+function UserDashboard({ go }) {
+  const done = 3, total = QUESTION_SETS.length;
+  const pct = Math.round(done/total*100);
+  return (
+    <div className="appwrap">
+      <div className="crumbs"><span>{ORG.name}</span><span className="sep">/</span><span>My wellbeing review</span></div>
+      <h1 className="ttl" style={{ marginBottom: 4 }}>Hello, Tom</h1>
+      <p className="sub" style={{ marginBottom: 24 }}>You’ve been invited to take part in a confidential wellbeing review at {ORG.name}.</p>
+
+      <div style={{ display: 'grid', gridTemplateColumns: '1.6fr 1fr', gap: 22, alignItems: 'start' }}>
+        <div className="card" style={{ overflow: 'hidden' }}>
+          <div style={{ background: 'var(--navy)', color: '#fff', padding: '22px 24px' }}>
+            <div className="row between">
+              <div>
+                <div style={{ fontSize: 12.5, textTransform: 'uppercase', letterSpacing: '.08em', opacity: .8, fontWeight: 700 }}>Active review</div>
+                <h2 style={{ color: '#fff', margin: '6px 0 0', fontSize: 22 }}>Spring 2026 wellbeing review</h2>
+              </div>
+              <Badge kind="open" dot>Open</Badge>
+            </div>
+            <div className="row" style={{ gap: 18, marginTop: 14, fontSize: 13.5, color: 'rgba(255,255,255,.85)' }}>
+              <span><Icon name="calendar" size={14} style={{ verticalAlign:'-2px' }} /> Closes 6 Jun 2026</span>
+              <span><Icon name="clock" size={14} style={{ verticalAlign:'-2px' }} /> ~25 min in total</span>
+            </div>
+          </div>
+          <div className="card-b">
+            <div className="row between" style={{ marginBottom: 8 }}>
+              <span style={{ fontWeight: 600, color: 'var(--navy-900)' }}>Your progress</span>
+              <span className="muted" style={{ fontSize: 14 }}>{done} of {total} sets complete · {pct}%</span>
+            </div>
+            <Progress value={done} total={total} kind="good" />
+            <div className="row" style={{ marginTop: 20, gap: 12 }}>
+              <Button variant="primary" size="lg" iconRight="arrow" onClick={()=>go('user/sets')}>Continue review</Button>
+              <Button variant="ghost" size="lg" onClick={()=>go('user/sets')}>View all sets</Button>
+            </div>
+          </div>
+        </div>
+
+        <aside className="stack" style={{ gap: 16 }}>
+          <Notice kind="privacy" title="Your answers are private">
+            No one at {ORG.name} can see how you personally answered — not your manager, not an admin. Only combined, anonymous results are ever shown.
+          </Notice>
+          <div className="card pad">
+            <h3 style={{ fontSize: 15, margin: '0 0 12px' }}>What your admin can and can’t see</h3>
+            <div className="stack" style={{ gap: 9 }}>
+              <div className="row" style={{ gap: 9, fontSize: 14 }}><Icon name="check" size={17} style={{ color: 'var(--band-good)' }} /><span>That you’ve <strong style={{ color: 'var(--navy-900)' }}>completed</strong> the review</span></div>
+              <div className="row" style={{ gap: 9, fontSize: 14 }}><Icon name="eyeOff" size={17} style={{ color: 'var(--band-low)' }} /><span><strong style={{ color: 'var(--navy-900)' }}>Not</strong> how you answered any question</span></div>
+              <div className="row" style={{ gap: 9, fontSize: 14 }}><Icon name="eyeOff" size={17} style={{ color: 'var(--band-low)' }} /><span><strong style={{ color: 'var(--navy-900)' }}>Not</strong> your comments, until combined anonymously</span></div>
+            </div>
+          </div>
+          <div className="card pad">
+            <h3 style={{ fontSize: 16, margin: '0 0 10px' }}>Good to know</h3>
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 11 }}>
+              {[['save','Your progress saves automatically — stop and continue any time.'],
+                ['lock','Answers lock only when you make your final submission.'],
+                ['msg','You can add an optional comment for each area.']].map(([ic,t],i)=>(
+                <li key={i} className="row" style={{ gap: 10, alignItems: 'flex-start', fontSize: 14, color: 'var(--fg-muted)' }}><Icon name={ic} size={17} style={{ color: 'var(--navy)', marginTop: 1 }} />{t}</li>
+              ))}
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  );
+}
+
+/* ---- Question Set List ------------------------------------- */
+function UserSets({ go }) {
+  // statuses for demo
+  const statusFor = (i) => i < 3 ? 'done' : i === 3 ? 'pending' : 'notstarted';
+  const progressFor = (i) => i < 3 ? 1 : i === 3 ? 0.4 : 0;
+  return (
+    <div className="appwrap">
+      <div className="crumbs"><a href="#" onClick={(e)=>{e.preventDefault();go('user/dashboard');}}>My review</a><span className="sep">/</span><span>Question sets</span></div>
+      <div className="pagehead">
+        <div><h1 className="ttl">Wellbeing areas</h1><p className="sub">Eight short areas. Complete them in any order — your progress saves as you go.</p></div>
+        <Button variant="primary" iconRight="arrow" onClick={()=>go('user/answer')}>Continue where I left off</Button>
+      </div>
+      <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill,minmax(300px,1fr))' }}>
+        {QUESTION_SETS.map((q,i) => {
+          const st = statusFor(i), pg = progressFor(i);
+          return (
+            <div key={q.id} className="card hover pad" onClick={()=> st==='done' ? go('user/submit') : go('user/answer')}>
+              <div className="row between" style={{ marginBottom: 12 }}>
+                <div className="avatar" style={{ width: 42, height: 42, borderRadius: 12, background: st==='done'?'var(--band-good-100)':'var(--navy-100)', color: st==='done'?'#16715c':'var(--navy)' }}><Icon name={st==='done'?'check':q.icon} size={20} /></div>
+                <Badge kind={st}>{ {done:'Completed', pending:'In progress', notstarted:'Not started'}[st] }</Badge>
+              </div>
+              <h3 style={{ fontSize: 17, margin: '0 0 6px' }}>{q.n}. {q.title}</h3>
+              <p className="muted" style={{ fontSize: 14, margin: '0 0 14px', minHeight: 42 }}>{q.desc}</p>
+              <Progress value={pg*100} kind={st==='done'?'good':''} thin />
+              <div className="row between" style={{ marginTop: 10 }}>
+                <span className="subtle" style={{ fontSize: 12.5 }}><Icon name="clock" size={13} style={{ verticalAlign:'-2px' }} /> ~{q.mins} min · {STATEMENTS[q.id].length} statements</span>
+                <span style={{ color: 'var(--navy)', fontWeight: 600, fontSize: 13.5 }}>{st==='done'?'Review':st==='pending'?'Continue':'Start'} →</span>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/* ---- Question Answering ------------------------------------ */
+function UserAnswer({ go }) {
+  const setId = 'workload';
+  const qs = QUESTION_SETS.find(q=>q.id===setId);
+  const statements = STATEMENTS[setId];
+  const [idx, setIdx] = useStateU(1);
+  const [vals, setVals] = useStateU(() => statements.map(()=>5));
+  const v = vals[idx];
+  const setV = (nv) => setVals(vals.map((x,i)=> i===idx ? Math.max(0, Math.min(10, nv)) : x));
+  const isLast = idx === statements.length - 1;
+
+  return (
+    <div className="appmain">
+      <div className="appwrap" style={{ maxWidth: 760 }}>
+        <div className="crumbs"><a href="#" onClick={(e)=>{e.preventDefault();go('user/sets');}}>Question sets</a><span className="sep">/</span><span>{qs.title}</span></div>
+        <div className="row between" style={{ marginBottom: 8 }}>
+          <h1 className="ttl" style={{ fontSize: 24 }}>{qs.n}. {qs.title}</h1>
+          <span className="muted" style={{ fontWeight: 600, fontSize: 14 }}>Statement {idx+1} of {statements.length}</span>
+        </div>
+        <Progress value={idx+1} total={statements.length} kind="ok" thin />
+        <div className="subtle" style={{ fontSize: 12.5, marginTop: 7, display: 'flex', alignItems: 'center', gap: 6 }}><Icon name="check" size={13} style={{ color: 'var(--band-good)' }} /> Saved automatically as you go</div>
+
+        <div className="card pad" style={{ padding: 'clamp(24px,4vw,40px)', marginTop: 22, textAlign: 'center' }}>
+          <div className="eyebrow" style={{ marginBottom: 18 }}>How much do you agree?</div>
+          <p style={{ fontSize: 'clamp(20px,3vw,26px)', fontWeight: 700, color: 'var(--navy-900)', lineHeight: 1.3, maxWidth: 560, margin: '0 auto 32px', fontFamily: 'var(--font-display-bold)', textWrap: 'balance' }}>
+            “{statements[idx]}”
+          </p>
+
+          {/* Big number + plus/minus */}
+          <div className="row" style={{ justifyContent: 'center', gap: 24, marginBottom: 20 }}>
+            <button className="btn ghost" style={{ width: 52, height: 52, borderRadius: '50%', padding: 0 }} onClick={()=>setV(v-1)} aria-label="Decrease"><Icon name="minus" size={22} /></button>
+            <div style={{ minWidth: 120 }}>
+              <div style={{ fontFamily: 'var(--font-display-black)', fontWeight: 900, fontSize: 64, lineHeight: 1, color: BAND_COLOR[bandOf(v)] }}>{v}</div>
+              <div className="subtle" style={{ fontSize: 12.5, marginTop: 2 }}>out of 10</div>
+            </div>
+            <button className="btn ghost" style={{ width: 52, height: 52, borderRadius: '50%', padding: 0 }} onClick={()=>setV(v+1)} aria-label="Increase"><Icon name="plus" size={22} /></button>
+          </div>
+
+          {/* Slider */}
+          <input type="range" min="0" max="10" step="1" value={v} onChange={e=>setV(+e.target.value)}
+            style={{ width: '100%', maxWidth: 460, accentColor: BAND_COLOR[bandOf(v)], height: 6 }} />
+          <div className="row between" style={{ maxWidth: 460, margin: '6px auto 0' }}>
+            <span className="subtle" style={{ fontSize: 12.5 }}>0 · Strongly disagree</span>
+            <span className="subtle" style={{ fontSize: 12.5 }}>Strongly agree · 10</span>
+          </div>
+        </div>
+
+        <Notice kind="privacy" title="This answer is confidential">
+          Your individual responses are never shown to anyone. They’re combined anonymously with everyone else’s.
+        </Notice>
+
+        <div className="row between" style={{ marginTop: 22, flexWrap: 'wrap', gap: 12 }}>
+          <Button variant="quiet" icon="chevL" disabled={idx===0} onClick={()=>setIdx(idx-1)}>Previous</Button>
+          <div className="spread">
+            <Button variant="ghost" icon="save" onClick={()=>{ toast('Progress saved — you can finish later'); go('user/sets'); }}>Save &amp; close</Button>
+            {isLast
+              ? <Button variant="primary" iconRight="arrow" onClick={()=>go('user/submit')}>Finish set</Button>
+              : <Button variant="primary" iconRight="chevR" onClick={()=>setIdx(idx+1)}>Next</Button>}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ---- Final Submit ------------------------------------------ */
+function UserSubmit({ go }) {
+  const [submitted, setSubmitted] = useStateU(false);
+  const qs = QUESTION_SETS.find(q=>q.id==='workload');
+  if (submitted) {
+    return (
+      <div className="appwrap" style={{ maxWidth: 620 }}>
+        <div className="card pad" style={{ textAlign: 'center', padding: 'clamp(32px,5vw,56px)' }}>
+          <div className="avatar" style={{ width: 64, height: 64, borderRadius: '50%', background: 'var(--band-good-100)', color: 'var(--band-good)', margin: '0 auto 18px' }}><Icon name="check" size={32} /></div>
+          <h1 style={{ fontSize: 28, margin: '0 0 8px' }}>Thank you — that’s submitted</h1>
+          <p className="lead" style={{ fontSize: 16 }}>Your answers for <strong>{qs.title}</strong> are locked and added to the anonymous totals for {ORG.name}.</p>
+          <div className="spread" style={{ justifyContent: 'center', marginTop: 22 }}>
+            <Button variant="primary" iconRight="arrow" onClick={()=>go('user/sets')}>Continue to next set</Button>
+            <Button variant="ghost" onClick={()=>go('user/dashboard')}>Back to dashboard</Button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div className="appwrap" style={{ maxWidth: 680 }}>
+      <div className="crumbs"><a href="#" onClick={(e)=>{e.preventDefault();go('user/answer');}}>{qs.title}</a><span className="sep">/</span><span>Submit</span></div>
+      <h1 className="ttl" style={{ marginBottom: 6 }}>Ready to submit {qs.title}?</h1>
+      <p className="sub" style={{ marginBottom: 22 }}>You’ve answered all {STATEMENTS['workload'].length} statements in this area.</p>
+
+      <Notice kind="warn" icon="lock" title="Your answers will lock after you submit">
+        Once you make your final submission for this set, you won’t be able to change your answers. You can still complete the other wellbeing areas afterwards.
+      </Notice>
+
+      <div className="card pad" style={{ marginTop: 18 }}>
+        <Field label="Add an anonymous comment" optional help="Shared with your organisation as an anonymous note alongside this area’s results. Please don’t include anything that could identify you.">
+          <textarea className="textarea" placeholder="Anything you'd like to add about workload and capacity…"></textarea>
+        </Field>
+      </div>
+
+      <div className="row between" style={{ marginTop: 22 }}>
+        <Button variant="quiet" icon="chevL" onClick={()=>go('user/answer')}>Back to questions</Button>
+        <Button variant="primary" icon="send" onClick={()=>{ toast('Your answers have been submitted'); setSubmitted(true); }}>Submit final answers</Button>
+      </div>
+    </div>
+  );
+}
+
+Object.assign(window, { UserDashboard, UserSets, UserAnswer, UserSubmit });
+
+</script>
+
+<script type="text/babel" data-source="app/reports.jsx">
+/* ============================================================
+   The Wellbeing App — results / reports
+   ============================================================ */
+const { useState: useStateR } = React;
+
+function Reports({ go }) {
+  const [rid, setRid] = useStateR('r-2026s');
+  const [exp, setExp] = useStateR(false);
+  const review = REVIEWS.find(r=>r.id===rid);
+  const enough = review.completed >= 5;
+  const rate = review.invited ? Math.round(review.completed/review.invited*100) : 0;
+  const orgAvg = +(CATEGORY_RESULTS.reduce((s,c)=>s+c.avg,0)/CATEGORY_RESULTS.length).toFixed(1);
+  const orgPrev = +(CATEGORY_RESULTS.reduce((s,c)=>s+c.prev,0)/CATEGORY_RESULTS.length).toFixed(1);
+  const allHigh = Math.max(...CATEGORY_RESULTS.map(c=>c.high));
+  const allLow = Math.min(...CATEGORY_RESULTS.map(c=>c.low));
+  const focus = [...CATEGORY_RESULTS].sort((a,b)=>a.avg-b.avg).slice(0,2);
+
+  return (
+    <div className="appwrap">
+      <div className="pagehead">
+        <div>
+          <div className="crumbs"><span>{ORG.name}</span><span className="sep">/</span><span>Results &amp; reports</span></div>
+          <h1 className="ttl">Results &amp; reports</h1>
+          <p className="sub">Aggregated, anonymous results across your whole organisation.</p>
+        </div>
+        <Button variant="primary" icon="download" disabled={!enough} onClick={()=>setExp(true)}>Export</Button>
+      </div>
+
+      <div className="card pad" style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap', marginBottom: 20 }}>
+        <ReviewSelect value={rid} onChange={setRid} />
+        <span style={{ width: 1, height: 28, background: 'var(--divider)' }} />
+        <span className="muted" style={{ fontSize: 13.5 }}><Icon name="calendar" size={14} style={{ verticalAlign:'-2px' }} /> {review.start !== '—' ? `${review.start} – ${review.expiry}` : `Planned close ${review.expiry}`}</span>
+        <div style={{ marginLeft: 'auto' }} className="row">
+          <Icon name="filter" size={16} style={{ color: 'var(--fg-muted)' }} />
+          <select className="select sm" style={{ width: 'auto', padding: '8px 12px', fontSize: 13.5 }}><option>Compared with Autumn 2025</option><option>Compared with sector benchmark</option><option>No comparison</option></select>
+        </div>
+      </div>
+
+      {!enough ? (
+        <div className="card pad" style={{ textAlign: 'center', padding: 'clamp(28px,4vw,44px)', background: 'var(--navy-50)', borderColor: 'var(--navy-100)' }}>
+          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 8 }}><SpotPrivacy maxWidth={300} /></div>
+          <h2 style={{ fontSize: 24, margin: '0 0 8px' }}>Results are locked to protect anonymity</h2>
+          <p className="lead" style={{ fontSize: 16, maxWidth: 520, margin: '0 auto 20px' }}>
+            Detailed results appear once at least <strong>five people</strong> have submitted this review. So far <strong>{review.completed}</strong> of {review.invited} {review.completed===1?'person has':'people have'} completed it.
+          </p>
+          <div style={{ maxWidth: 360, margin: '0 auto 8px' }}><Progress value={review.completed} total={5} kind="watch" /></div>
+          <p className="muted" style={{ fontSize: 14 }}>{Math.max(0,5-review.completed)} more {5-review.completed===1?'response':'responses'} needed to unlock results.</p>
+          <div className="spread" style={{ justifyContent: 'center', marginTop: 18 }}>
+            <Button variant="primary" icon="send" onClick={()=>{ toast('Reminders sent'); go('admin/users'); }}>Send reminders</Button>
+          </div>
+        </div>
+      ) : (
+        <>
+          <div className="kpi-strip" style={{ marginBottom: 22 }}>
+            <div className="stat">
+              <div className="k"><Icon name="activity" size={15} />Overall average</div>
+              <div className="v">{orgAvg}<small> / 10</small></div>
+              <div className="meta">vs Autumn 2025 <Delta value={+(orgAvg-orgPrev).toFixed(1)} /></div>
+            </div>
+            <Stat icon="trending" label="Highest area" value={allHigh.toFixed(1)} unit="/ 10" meta="Best-scoring area average" />
+            <Stat icon="trendingDown" label="Lowest area" value={allLow.toFixed(1)} unit="/ 10" meta="Lowest-scoring area average" />
+            <Stat icon="checkCircle" label="Completion" value={rate} unit="%" meta={`${review.completed} of ${review.invited} took part`} />
+          </div>
+
+          <Notice kind="privacy" title="These results are anonymous">
+            Every figure is an average across {review.completed} people. Individual answers are never shown, and we never display a group small enough to identify someone.
+          </Notice>
+
+          {/* By area */}
+          <h2 style={{ fontSize: 20, margin: '24px 2px 14px' }}>By wellbeing area</h2>
+          <div className="tbl-wrap">
+            <table className="tbl">
+              <thead><tr><th>Wellbeing area</th><th style={{ width: '26%' }}>Average</th><th>Trend</th><th>vs benchmark</th><th style={{ textAlign:'right' }}>Range</th><th>Band</th></tr></thead>
+              <tbody>
+                {CATEGORY_RESULTS.map(c => {
+                  const vb = +(c.avg - c.bench).toFixed(1);
+                  return (
+                    <tr key={c.id}>
+                      <td><div className="row" style={{ gap: 10 }}><Icon name={c.icon} size={18} style={{ color: 'var(--navy)' }} /><span className="who">{c.title}</span></div></td>
+                      <td><ScoreBar score={c.avg} /></td>
+                      <td><Delta value={c.delta} /></td>
+                      <td><span style={{ fontSize: 13, fontWeight: 600, color: vb>=0?'#16715c':'var(--band-low)' }}>{vb>=0?'+':''}{vb.toFixed(1)}</span></td>
+                      <td style={{ textAlign:'right', fontWeight: 600, color: c.range>=4?'var(--band-watch)':'var(--fg-muted)' }}>{c.range.toFixed(1)}</td>
+                      <td><Badge kind={{good:'open',ok:'invited',watch:'pending',low:'expired'}[bandOf(c.avg)]} dot>{BAND_LABEL[bandOf(c.avg)]}</Badge></td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <div className="row wrap" style={{ gap: 16, marginTop: 14 }}>
+            <div className="row wrap" style={{ gap: 14 }}>
+              {Object.keys(BAND_LABEL).map(b => (
+                <span key={b} className="row" style={{ gap: 7, fontSize: 13, color: 'var(--fg-muted)' }}><span style={{ width: 12, height: 12, borderRadius: 3, background: BAND_COLOR[b] }} />{BAND_LABEL[b]}</span>
+              ))}
+            </div>
+            <span className="muted" style={{ marginLeft: 'auto', fontSize: 12.5 }}>Benchmark: {BENCHMARK_LABEL}</span>
+          </div>
+
+          {/* Where to focus — "so what" */}
+          <h2 style={{ fontSize: 20, margin: '30px 2px 14px' }}>Where to focus</h2>
+          <div className="splitcols" style={{ display: 'grid', gridTemplateColumns: '1.3fr 1fr', gap: 20, alignItems: 'start' }}>
+            <div className="card">
+              <div className="card-h"><h3 style={{ fontSize: 16 }}>Lowest-scoring statements</h3><span className="subtle" style={{ fontSize: 12 }}>aggregate only</span></div>
+              <div className="card-b" style={{ padding: 0 }}>
+                {LOW_STATEMENTS.map((s,i)=>(
+                  <div key={i} className="row between" style={{ padding: '13px 22px', gap: 14, borderBottom: i<LOW_STATEMENTS.length-1?'1px solid var(--divider)':'none' }}>
+                    <div style={{ minWidth: 0 }}><div style={{ fontSize: 14, color: 'var(--navy-900)' }}>“{s.text}”</div><div className="subtle" style={{ fontSize: 12, marginTop: 2 }}>{s.set}</div></div>
+                    <span style={{ fontFamily: 'var(--font-display-bold)', fontWeight: 700, fontSize: 16, color: BAND_COLOR[bandOf(s.score)] }}>{s.score.toFixed(1)}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="stack" style={{ gap: 14 }}>
+              {focus.map(c => (
+                <div key={c.id} className="card pad" style={{ background: 'var(--navy-50)', borderColor: 'var(--navy-100)' }}>
+                  <div className="row" style={{ gap: 9, marginBottom: 6 }}><Icon name={c.icon} size={17} style={{ color: 'var(--navy)' }} /><strong style={{ color: 'var(--navy-900)', fontSize: 14.5 }}>{c.title}</strong><Badge kind="pending">{c.avg.toFixed(1)}</Badge></div>
+                  <p className="muted" style={{ fontSize: 13.5, margin: 0 }}>{ACTIONS[c.id] || 'Discuss these results with the team and agree one small change to try before the next review.'}</p>
+                </div>
+              ))}
+              <p className="subtle" style={{ fontSize: 12.5, margin: 0 }}>Suggested next steps are guidance only — you know your people best.</p>
+            </div>
+          </div>
+
+          {/* Anonymous comments */}
+          <h2 style={{ fontSize: 20, margin: '30px 2px 14px' }}>Anonymous comments</h2>
+          <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill,minmax(320px,1fr))' }}>
+            {COMMENTS.map((c,i)=>(
+              <div key={i} className="card pad">
+                <div className="row between" style={{ marginBottom: 8 }}><Badge kind="closed">{c.set}</Badge><span className="subtle row" style={{ fontSize: 11.5, gap: 5 }}><Icon name="eyeOff" size={13} />Anonymous</span></div>
+                <p style={{ fontSize: 14.5, color: 'var(--fg)', margin: 0, lineHeight: 1.55 }}>“{c.text}”</p>
+              </div>
+            ))}
+          </div>
+          <p className="muted" style={{ fontSize: 13, marginTop: 14 }}>Comments are submitted anonymously and shown only once a set passes the five-response threshold. Showing 4 of 14 — the full set is included in the PDF report.</p>
+        </>
+      )}
+
+      <Modal open={exp} onClose={()=>setExp(false)} icon="download" title="Export results"
+        footer={<Button variant="quiet" onClick={()=>setExp(false)}>Close</Button>}>
+        <Notice kind="privacy" title="Aggregate data only">Exports contain combined, anonymous results — never individual responses or anything that could identify a person.</Notice>
+        <p style={{ margin: '16px 0 8px', fontWeight: 600, color: 'var(--navy-900)' }}>Choose a format</p>
+        <div className="stack" style={{ gap: 10 }}>
+          <Button variant="ghost" icon="file" block onClick={()=>{ setExp(false); toast('CSV export started — we’ll email a secure link'); }}>CSV — raw aggregated scores</Button>
+          <Button variant="ghost" icon="file" block onClick={()=>{ setExp(false); toast('XLSX export started — we’ll email a secure link'); }}>XLSX — formatted workbook</Button>
+          <Button variant="primary" icon="download" block onClick={()=>{ setExp(false); toast('PDF report started — we’ll email a secure link'); }}>PDF — board-ready report</Button>
+        </div>
+      </Modal>
+    </div>
+  );
+}
+
+Object.assign(window, { Reports });
+
+</script>
+
+<script type="text/babel" data-source="app/superadmin.jsx">
+/* ============================================================
+   The Wellbeing App — DSC superadmin (minimal)
+   ============================================================ */
+const { useState: useStateSA } = React;
+
+function SuperAdmin({ go }) {
+  const [tab, setTab] = useStateSA('orgs');
+  const tabs = [
+    { id: 'orgs', label: 'Organisations', icon: 'building' },
+    { id: 'users', label: 'Users', icon: 'users' },
+    { id: 'reviews', label: 'Reviews & submissions', icon: 'clipboard' },
+    { id: 'sets', label: 'Question sets', icon: 'layers' },
+    { id: 'questions', label: 'Questions', icon: 'list' },
+    { id: 'exports', label: 'Global exports', icon: 'database' },
+  ];
+  return (
+    <div className="appwrap">
+      <div className="pagehead">
+        <div>
+          <div className="crumbs"><span>DSC administration</span><span className="sep">/</span><span>Platform</span></div>
+          <h1 className="ttl">Superadmin</h1>
+          <p className="sub">Manage organisations, people, reviews and the shared question library across the platform.</p>
+        </div>
+        <Button variant="ghost" icon="download">Global export</Button>
+      </div>
+
+      <div className="kpi-strip" style={{ marginBottom: 24 }}>
+        <Stat icon="building" label="Organisations" value={SA_ORGS.length} meta="4 active · 1 trial" />
+        <Stat icon="users" label="Total people" value="113" meta="across all organisations" />
+        <Stat icon="clipboard" label="Reviews run" value="11" meta="3 open right now" />
+        <Stat icon="layers" label="Question sets" value="8" meta="42 statements live" />
+      </div>
+
+      <div className="tabs">
+        {tabs.map(t => <button key={t.id} className={tab===t.id?'on':''} onClick={()=>setTab(t.id)}><Icon name={t.icon} size={15} style={{ verticalAlign:'-2px', marginRight: 6 }} />{t.label}</button>)}
+      </div>
+
+      {tab === 'orgs' && (
+        <div className="tbl-wrap">
+          <table className="tbl">
+            <thead><tr><th>Organisation</th><th>Type</th><th>People</th><th>Reviews</th><th>Status</th><th>Joined</th><th></th></tr></thead>
+            <tbody>
+              {SA_ORGS.map((o,i) => (
+                <tr key={i}>
+                  <td><div className="row" style={{ gap: 11 }}><Avatar name={o.name} tone="orange" /><span className="who">{o.name}</span></div></td>
+                  <td className="muted" style={{ fontSize: 13.5 }}>{o.type}</td>
+                  <td className="muted">{o.people}</td>
+                  <td className="muted">{o.reviews}</td>
+                  <td><Badge kind={o.status==='Active'?'active':'pending'} dot>{o.status}</Badge></td>
+                  <td className="muted">{o.joined}</td>
+                  <td><div className="rowactions"><Button variant="subtle" size="sm">Manage</Button><Button variant="quiet" size="sm"><Icon name="dots" size={16} /></Button></div></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {tab === 'sets' && (
+        <div className="tbl-wrap">
+          <table className="tbl">
+            <thead><tr><th>#</th><th>Question set</th><th>Statements</th><th>Avg. time</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              {QUESTION_SETS.map(q => (
+                <tr key={q.id}>
+                  <td className="muted">{q.n}</td>
+                  <td><div className="row" style={{ gap: 10 }}><Icon name={q.icon} size={17} style={{ color: 'var(--navy)' }} /><span className="who">{q.title}</span></div></td>
+                  <td className="muted">{STATEMENTS[q.id].length}</td>
+                  <td className="muted">~{q.mins} min</td>
+                  <td><Badge kind="active" dot>Active</Badge></td>
+                  <td><div className="rowactions"><Button variant="subtle" size="sm" icon="edit">Edit</Button></div></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {tab === 'questions' && (
+        <div className="tbl-wrap">
+          <table className="tbl">
+            <thead><tr><th>Statement</th><th>Question set</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              {QUESTION_SETS.flatMap(q => STATEMENTS[q.id].map((s,j) => (
+                <tr key={q.id+j}>
+                  <td style={{ maxWidth: 460 }}>{s}</td>
+                  <td className="muted">{q.title}</td>
+                  <td><Badge kind="active" dot>Live</Badge></td>
+                  <td><div className="rowactions"><Button variant="quiet" size="sm"><Icon name="edit" size={15} /></Button></div></td>
+                </tr>
+              ))).slice(0,10)}
+            </tbody>
+          </table>
+          <div className="muted" style={{ padding: '14px 18px', fontSize: 13.5, borderTop: '1px solid var(--divider)' }}>Showing 10 of 42 statements</div>
+        </div>
+      )}
+
+      {['users','reviews','exports'].includes(tab) && (
+        <div className="card pad" style={{ textAlign: 'center', padding: '48px 24px' }}>
+          <div className="avatar" style={{ width: 52, height: 52, borderRadius: 12, margin: '0 auto 14px' }}><Icon name={tabs.find(t=>t.id===tab).icon} size={24} /></div>
+          <h3 style={{ fontSize: 18, margin: '0 0 6px' }}>{tabs.find(t=>t.id===tab).label}</h3>
+          <p className="muted" style={{ maxWidth: 420, margin: '0 auto' }}>
+            {tab==='users' && 'A searchable, platform-wide list of every account, with role and organisation. Superadmins can reset access and reassign admins here.'}
+            {tab==='reviews' && 'Every review and submission count across all organisations, with status and expiry — for support and oversight only. Individual answers are never visible.'}
+            {tab==='exports' && 'Generate anonymised, platform-wide exports (CSV / XLSX) for sector research and DSC reporting.'}
+          </p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+Object.assign(window, { SuperAdmin });
+
+</script>
+
+<script type="text/babel" data-source="app/shell.jsx">
+/* ============================================================
+   The Wellbeing App — shell: router, nav, footer, demo guide
+   ============================================================ */
+const { useState: useStateS, useEffect: useEffectS } = React;
+
+const ROUTES = {
+  home:     { ctx: 'public', comp: 'PublicHome' },
+  how:      { ctx: 'public', comp: 'PublicHow' },
+  help:     { ctx: 'public', comp: 'PublicHelp' },
+  login:    { ctx: 'auth',   comp: 'Login' },
+  register: { ctx: 'auth',   comp: 'Register' },
+  verify:   { ctx: 'auth',   comp: 'Verify' },
+  accept:   { ctx: 'auth',   comp: 'AcceptInvite' },
+  'admin/onboarding':{ ctx: 'admin', comp: 'AdminOnboarding' },
+  'admin/dashboard': { ctx: 'admin', comp: 'AdminDashboard' },
+  'admin/reviews':   { ctx: 'admin', comp: 'AdminReviews' },
+  'admin/create':    { ctx: 'admin', comp: 'AdminCreate' },
+  'admin/users':     { ctx: 'admin', comp: 'AdminUsers' },
+  'admin/results':   { ctx: 'admin', comp: 'Reports' },
+  'admin/settings':  { ctx: 'admin', comp: 'AdminSettings' },
+  'user/dashboard':  { ctx: 'user', comp: 'UserDashboard' },
+  'user/sets':       { ctx: 'user', comp: 'UserSets' },
+  'user/answer':     { ctx: 'user', comp: 'UserAnswer' },
+  'user/submit':     { ctx: 'user', comp: 'UserSubmit' },
+  'sa/dashboard':    { ctx: 'sa',   comp: 'SuperAdmin' },
+};
+
+const NAVS = {
+  public: [ ['home','Home'], ['how','How it works'], ['help','Help and support'] ],
+  admin:  [ ['admin/dashboard','Dashboard'], ['admin/reviews','Reviews'], ['admin/users','People'], ['admin/results','Results'] ],
+  user:   [ ['user/dashboard','My review'], ['user/sets','Question sets'] ],
+  sa:     [ ['sa/dashboard','Platform'] ],
+};
+const ROLE_HOME = { public: 'home', admin: 'admin/dashboard', user: 'user/dashboard', sa: 'sa/dashboard' };
+
+function TopNav({ route, ctx, go }) {
+  const items = NAVS[ctx] || NAVS.public;
+  const signedIn = ctx === 'admin' || ctx === 'user' || ctx === 'sa';
+  const [mob, setMob] = useStateS(false);
+  useEffectS(() => { setMob(false); }, [route]);
+  return (
+    <header className="topnav">
+      <div className="topnav-inner">
+        <Brand onClick={() => go(signedIn ? ROLE_HOME[ctx] : 'home')} />
+        {ctx === 'sa'
+          ? <span className="badge admin" style={{ marginLeft: 4 }}>DSC superadmin</span>
+          : <nav className="nav-menu main">{items.map(([r,l]) => <a key={r} href="#" className={route===r?'active':''} onClick={(e)=>{e.preventDefault();go(r);}}>{l}</a>)}</nav>}
+        <div className="nav-right">
+          {!signedIn ? (
+            <>
+              <Button variant="ghost" size="sm" onClick={()=>go('login')}>Log in</Button>
+              <span className="hide-sm"><Button variant="primary" size="sm" iconRight="arrow" onClick={()=>go('register')}>Register an organisation</Button></span>
+            </>
+          ) : (
+            <div className="row" style={{ gap: 12 }}>
+              {ctx==='admin' && <span className="muted hide-sm" style={{ fontSize: 13.5, fontWeight: 600 }}><Icon name="building" size={15} style={{ verticalAlign:'-2px' }} /> {ORG.name}</span>}
+              {ctx==='admin' && <button className="btn quiet sm hide-sm" title="Settings" onClick={()=>go('admin/settings')}><Icon name="settings" size={18} /></button>}
+              <Avatar name={ctx==='user'?'Tom Selby':ctx==='sa'?'DSC Admin':'Amara Okonkwo'} tone={ctx==='user'?'sky':ctx==='sa'?'orange':''} />
+              <button className="btn quiet sm hide-sm" title="Log out" onClick={()=>go('home')}><Icon name="logout" size={17} /></button>
+            </div>
+          )}
+          {ctx !== 'sa' && <button className="navtoggle" onClick={()=>setMob(!mob)} aria-label="Menu"><Icon name={mob?'x':'menu'} size={24} /></button>}
+        </div>
+      </div>
+      {ctx !== 'sa' && (
+        <nav className={'mobnav' + (mob?' open':'')}>
+          <div className="mwrap">
+            {items.map(([r,l]) => <a key={r} href="#" className={route===r?'active':''} onClick={(e)=>{e.preventDefault();go(r);}}>{l}</a>)}
+            {!signedIn
+              ? <><a href="#" onClick={(e)=>{e.preventDefault();go('login');}}>Log in</a><a href="#" onClick={(e)=>{e.preventDefault();go('register');}}>Register an organisation</a></>
+              : <>{ctx==='admin' && <a href="#" onClick={(e)=>{e.preventDefault();go('admin/settings');}}>Settings</a>}<a href="#" onClick={(e)=>{e.preventDefault();go('home');}}>Log out</a></>}
+          </div>
+        </nav>
+      )}
+    </header>
+  );
+}
+
+function Footer({ go, slim }) {
+  if (slim) {
+    return (
+      <footer className="foot" style={{ padding: '24px 0' }}>
+        <div className="foot-inner row between" style={{ flexWrap: 'wrap', gap: 14 }}>
+          <span style={{ fontSize: 13, opacity: .8 }}>© 2026 The Wellbeing App · A Directory of Social Change product</span>
+          <div className="row" style={{ gap: 18, fontSize: 13 }}><a href="#">Privacy</a><a href="#">Accessibility</a><a href="#">Data stored in the UK</a></div>
+        </div>
+      </footer>
+    );
+  }
+  return (
+    <footer className="foot">
+      <div className="foot-inner">
+        <div className="cols">
+          <div>
+            <Brand inverse />
+            <p style={{ color: 'rgba(255,255,255,.78)', fontSize: 14, marginTop: 16, maxWidth: 280 }}>Confidential, organisation-wide wellbeing reviews for charities and nonprofits.</p>
+            <div className="row" style={{ gap: 8, marginTop: 14, color: 'rgba(255,255,255,.7)', fontSize: 12.5 }}><Icon name="shieldCheck" size={15} /> Stored securely in the UK · UK GDPR</div>
+          </div>
+          <div>
+            <h5>Product</h5>
+            <ul>
+              <li><a href="#" onClick={(e)=>{e.preventDefault();go('how');}}>How it works</a></li>
+              <li><a href="#" onClick={(e)=>{e.preventDefault();go('register');}}>Register an organisation</a></li>
+              <li><a href="#" onClick={(e)=>{e.preventDefault();go('login');}}>Log in</a></li>
+              <li><a href="#" onClick={(e)=>{e.preventDefault();go('help');}}>Help and support</a></li>
+            </ul>
+          </div>
+          <div>
+            <h5>About</h5>
+            <ul>
+              <li><a href="#">About the app</a></li>
+              <li><a href="#" onClick={(e)=>{e.preventDefault();go('help');}}>FAQs</a></li>
+              <li><a href="#">Accessibility statement</a></li>
+              <li><a href="#">Privacy policy</a></li>
+              <li><a href="#">Contact us</a></li>
+            </ul>
+          </div>
+          <div>
+            <h5>Brought to you by</h5>
+            <div className="funders">
+              <img src="assets/dsc-logo-strap.svg" alt="Directory of Social Change" />
+              <p style={{ fontSize: 13, color: 'rgba(255,255,255,.7)', margin: 0 }}>The UK charity helping you help others since 1974.</p>
+            </div>
+          </div>
+        </div>
+        <div className="meta">
+          <span>© 2026 The Wellbeing App · A Directory of Social Change product</span>
+          <span>DSC registered charity 800517</span>
+          <span>Data stored securely in the UK</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+function DevBar({ route, ctx, go }) {
+  const roles = [['public','Public'],['admin','Org admin'],['user','Standard user'],['sa','Superadmin']];
+  return (
+    <div className="devbar">
+      <span className="dot" /><span className="lbl">Preview</span>
+      <div className="seg">
+        {roles.map(([r,l]) => <button key={r} className={ctx===r||(ctx==='auth'&&r==='public')?'on':''} onClick={()=>go(ROLE_HOME[r])}>{l}</button>)}
+      </div>
+      <span className="spacer" />
+      <span className="hint">Jump to screen</span>
+      <select value={route} onChange={e=>go(e.target.value)} style={{ background: 'rgba(255,255,255,.1)', color: '#fff', border: '1px solid rgba(255,255,255,.2)', borderRadius: 6, padding: '5px 8px', fontSize: 12 }}>
+        {Object.keys(ROUTES).map(r => <option key={r} value={r} style={{ color: '#000' }}>{r}</option>)}
+      </select>
+    </div>
+  );
+}
+
+function App() {
+  const [route, setRoute] = useStateS(() => { const r = (location.hash || '#home').slice(1); return ROUTES[r] ? r : 'home'; });
+  const go = (r) => { if (ROUTES[r]) { setRoute(r); location.hash = r; window.scrollTo(0,0); } };
+  useEffectS(() => {
+    const onHash = () => { const r = location.hash.slice(1); if (ROUTES[r]) setRoute(r); };
+    window.addEventListener('hashchange', onHash); return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  const def = ROUTES[route] || ROUTES.home;
+  const ctx = def.ctx;
+  const Screen = window[def.comp];
+  const signedIn = ['admin','user','sa'].includes(ctx);
+
+  return (
+    <div className="app">
+      <TopNav route={route} ctx={ctx} go={go} />
+      <main className={signedIn ? 'appmain' : 'page'} style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+        {Screen ? <Screen go={go} /> : <div className="appwrap">Not found</div>}
+      </main>
+      <Footer go={go} slim={signedIn || ctx==='auth'} />
+      <Toaster />
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+
+</script>
+</body>
+</html>

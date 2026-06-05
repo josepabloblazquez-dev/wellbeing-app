@@ -1,0 +1,369 @@
+Build an MVP for "The Wellbeing App".
+
+Context
+The Wellbeing App is a wellbeing assessment platform for charities and nonprofit organisations. It should feel simple, calm, trustworthy, low-friction, and operational rather than marketing-heavy. The product is inspired by the simplicity and structure of The Governance App, but adapted specifically for organisational wellbeing.
+
+Important product goal
+Do not build only a landing page. Build the first usable MVP of the authenticated product: organisation registration, role-based dashboards, review creation, questionnaire completion, aggregated analytics, privacy threshold logic, and basic exports.
+
+Recommended implementation for Lovable
+Use a modern full-stack web app approach suitable for Lovable:
+- React + TypeScript
+- Supabase for auth, database, row-level security, and storage if needed
+- Responsive UI
+- Server-side/data-layer logic where appropriate
+- Clean component structure
+
+The long-term production plan may become WordPress public site + custom application/plugin layer, but for this Lovable MVP, implement a working standalone web app that proves the full workflow and data model.
+
+Roles
+Create three roles:
+
+1. Standard user
+- Completes assigned wellbeing questionnaires
+- Can save progress and continue later
+- Can edit their own profile
+- Can access help/support
+- Cannot view organisation dashboards, analytics, users, reports, or exports
+
+2. Organisation admin
+- Registers and manages their organisation
+- Creates reviews
+- Invites/adds users
+- Views completion status
+- Views aggregated organisation-level analytics only
+- Downloads CSV/XLSX/PDF-style reports if feasible
+- Must never see individual user answers
+
+3. DSC superadmin
+- Manages all organisations
+- Manages users
+- Manages question sets and questions
+- Tracks reviews and submissions
+- Can access global analytics and exports
+- Can access full response datasets
+
+Core privacy rules
+- Organisation admins only see aggregated data.
+- Minimum privacy threshold: at least 5 completed users in a review before detailed analytics are shown to organisation admins.
+- Below 5 completed users, organisation admins only see completion status and a clear privacy message.
+- DSC superadmins can access full data.
+- Submitted answers become locked/read-only.
+
+MVP user journey / vertical slice
+Prioritise this workflow first:
+1. Organisation admin registers an organisation.
+2. Admin logs in and lands on the organisation admin dashboard.
+3. Admin creates a review.
+4. Admin adds or invites users.
+5. Standard user logs in and sees their active review.
+6. User completes one or more question sets using a 0-10 slider.
+7. User can save progress and continue later.
+8. User final-submits answers; submitted answers lock.
+9. User can add an optional anonymous comment per question set.
+10. Admin sees completion progress.
+11. Once threshold is met, admin sees aggregated results.
+12. Admin can export basic CSV data.
+
+Public pages
+Include these public routes with concise, practical copy:
+- Home
+- How It Works
+- Help and Support
+- FAQs
+- Login
+- Register Organisation
+
+Public site style
+- Clear, trustworthy, accessible, and restrained.
+- Avoid decorative marketing excess.
+- Make the product itself obvious in the first viewport.
+- Use calm professional styling, readable typography, strong contrast, and straightforward navigation.
+- Do not use a giant generic SaaS hero that hides the actual product.
+
+Authenticated routes
+Create these app routes:
+- /app/dashboard
+- /app/profile
+- /app/reviews
+- /app/reviews/new
+- /app/users
+- /app/users/invite
+- /app/question-sets
+- /app/question-set/:id
+- /app/reports
+
+Standard user screens
+1. User dashboard
+- Organisation name
+- Active review
+- Progress status
+- Start / Continue / Completed CTA
+
+2. Questionnaire selection
+- Card per question set
+- Title
+- Description
+- Estimated time
+- Status: Not started / In progress / Submitted
+- Progress indicator
+
+3. Question answering
+- Question set title and intro
+- Current statement
+- Progress bar
+- 0-10 slider
+- Plus/minus controls
+- Previous / Next
+- Save and close
+- Clear saved state messaging
+
+4. Final submission
+- Explain that final submission locks answers
+- Optional anonymous comment box for the question set
+- Submit and complete button
+
+5. Completed state
+- Confirmation message
+- Return to question set list
+- Submitted question sets are read-only
+
+Organisation admin screens
+1. Organisation admin dashboard
+- Selected review
+- Number of invited users
+- Number of active users
+- Completion rate
+- Category/question-set summaries
+- Highest average scores
+- Lowest average scores
+- Biggest ranges
+- Review/date filters
+- Privacy threshold state
+
+2. Reviews list
+- Review name
+- Expiry date
+- Status: draft/open/closed/expired
+- Completion stats
+- Actions
+
+3. Add/edit review
+- Review name
+- Start date optional
+- Expiry date
+- Status controls
+
+4. Users list
+- Name
+- Email
+- Role
+- Invite status
+- Completion status
+- Actions
+
+5. Add/invite user
+- Name
+- Email
+- Role
+- Send invite/add user
+- Include clear spam/junk folder messaging
+
+6. Reports/exports
+- Filter by review/date
+- CSV export as minimum
+- XLSX and PDF buttons may be stubbed if needed, but the UI should show the intended report flow
+
+DSC superadmin screens
+Create an admin area with:
+- Superadmin dashboard
+- Organisations management
+- Users management
+- Reviews/submissions tracking
+- Question sets management
+- Questions management
+- Global exports
+
+Questionnaire content
+Seed 8 placeholder question sets for the MVP. Keep them editable by DSC superadmin:
+1. Leadership and culture
+2. Workload and capacity
+3. Communication
+4. Psychological safety
+5. Inclusion and belonging
+6. Support and development
+7. Policies and practice
+8. Overall wellbeing
+
+Each question set should have 3-5 placeholder questions/statements using a 0-10 score.
+Example statements:
+- "People in this organisation feel able to ask for help when they need it."
+- "Workload expectations are realistic and manageable."
+- "Leaders communicate clearly about priorities."
+- "People feel respected and included."
+- "There are clear routes to raise concerns safely."
+
+Data model
+Create database tables or Supabase tables equivalent to:
+
+organisations
+- id
+- name
+- slug
+- turnover_band
+- charity_number
+- area_of_work
+- status
+- created_at
+- updated_at
+
+organisation_memberships
+- id
+- organisation_id
+- user_id
+- role: standard_user / organisation_admin
+- membership_status: invited / active / removed
+- invited_by_user_id
+- invited_at
+- accepted_at
+- removed_at
+
+reviews
+- id
+- organisation_id
+- name
+- start_at
+- expires_at
+- status: draft / open / closed / expired
+- created_by_user_id
+- created_at
+- updated_at
+- closed_at
+
+question_sets
+- id
+- title
+- slug
+- description
+- estimated_minutes
+- display_order
+- status
+- created_at
+- updated_at
+
+questions
+- id
+- question_set_id
+- statement_text
+- help_text
+- display_order
+- status
+- created_at
+- updated_at
+
+responses
+- id
+- review_id
+- organisation_id
+- user_id
+- question_set_id
+- question_id
+- score
+- saved_at
+- submitted_in_final_state
+
+question_set_submissions
+- id
+- review_id
+- organisation_id
+- user_id
+- question_set_id
+- status: not_started / in_progress / submitted
+- started_at
+- last_saved_at
+- submitted_at
+- locked_at
+
+comments
+- id
+- review_id
+- organisation_id
+- user_id
+- question_set_id
+- comment_text
+- created_at
+
+invitations
+- id
+- organisation_id
+- email
+- role
+- invited_by_user_id
+- token
+- status: pending / accepted / expired / cancelled
+- expires_at
+- created_at
+- accepted_at
+
+Reporting and analytics
+Aggregate by:
+- organisation
+- review
+- question set
+- question
+
+Metrics:
+- total answers
+- completion rate
+- average score
+- high score
+- low score
+- range
+
+Admin reports should support constructive discussion and action planning. Keep wording neutral and non-judgemental.
+
+Access and routing rules
+- After login, route users by role.
+- Standard users go to their user dashboard.
+- Organisation admins go to their organisation admin dashboard.
+- DSC superadmins go to the superadmin dashboard.
+- Users only see reviews for their active organisation memberships.
+- Submitted question sets are read-only.
+- Organisation admins cannot access individual response rows.
+- Hide detailed analytics from organisation admins until the privacy threshold is met.
+
+Design requirements
+- Build a practical product interface, not a marketing mockup.
+- Dense but calm operational dashboards.
+- Use cards only for repeated items such as question sets, review list items, and metric summaries.
+- Avoid nested cards.
+- Keep page sections unframed where possible.
+- Use accessible controls:
+  - sliders/steppers for 0-10 scoring
+  - tabs/filters for analytics views
+  - clear buttons for actions
+  - simple status badges
+- Ensure responsive layouts for desktop and mobile.
+- Text must not overflow buttons, cards, sidebars, or dashboard panels.
+- Use clear empty states, loading states, validation states, and error states.
+
+MVP acceptance criteria
+- Organisation registration works.
+- Login and role routing work.
+- Admin can create a review.
+- Admin can add/invite users.
+- Standard user can complete question sets.
+- User can save and continue later.
+- Final submit locks answers.
+- Optional anonymous comments can be submitted per question set.
+- Organisation admin sees completion status.
+- Organisation admin sees detailed analytics only when 5+ users completed the review.
+- CSV export works.
+- DSC superadmin can manage organisations, users, question sets, and questions.
+- Seed placeholder question sets/questions exist.
+
+Important first-build instruction
+Start by implementing the full vertical slice end to end before polishing secondary screens:
+registration -> admin dashboard -> create review -> add user -> user questionnaire -> submit -> aggregate admin result -> CSV export.
+
+Do not stop at UI-only screens. Use real persisted data and working role-based permissions wherever Lovable/Supabase supports it.
